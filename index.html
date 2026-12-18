@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimalistic Khazana Jewelers</title>
+<meta name="description" content="Minimalistic Khazana Jewelers, Karachi. Gold jewellery priced in the open from the daily gold.pk gold rate, with a gold price calculator for any date.">
+<link rel="icon" href="img/mark.png">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161514;--ink2:#55524d;--mute:#8a857d;--line:#e7e2d9;--bg:#fff;--ivory:#f8f5ef;--sand:#efe9de;--gold:#a8834a;--gold2:#c9a76a;--ok:#2f6b4f;--warn:#9a5b14;--r:2px;--serif:"Cormorant Garamond",Georgia,serif;--sans:Jost,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:400 15px/1.6 var(--sans);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{color:inherit}button,input,select{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink2);font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 28px;border:1px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;cursor:pointer;border-radius:var(--r);transition:background .2s,color .2s}
+.btn:hover{background:#fff;color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.light{background:#fff;color:var(--ink);border-color:#fff}.btn.light:hover{background:transparent;color:#fff}
+.btn.block{width:100%}
+.link{font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px;font-weight:500}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* announcement + header */
+.ann{background:var(--ink);color:#efe7d8;font-size:12px;letter-spacing:.06em}
+.ann .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:38px}
+.ann b{color:var(--gold2);font-weight:500}.ann a{color:#fff}
+.ann .mid{flex:1;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ann .side{white-space:nowrap;opacity:.85}
+@media(max-width:860px){.ann .side{display:none}}
+header.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:84px;transition:min-height .25s}
+body.scrolled .hrow{min-height:64px}
+.brand{text-decoration:none;text-align:center;display:flex;flex-direction:column;align-items:center}
+.brand .w{font-family:var(--serif);font-size:32px;letter-spacing:.32em;font-weight:500;line-height:1;padding-left:.32em}
+.brand .s{font-size:9.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--ink2);margin-top:6px;padding-left:.42em}
+body.scrolled .brand .s{display:none}body.scrolled .brand .w{font-size:26px}
+nav.main{display:flex;gap:26px;align-items:center}
+nav.main>a,nav.main>div>button{font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;background:none;border:0;padding:8px 0;cursor:pointer;font-weight:500;border-bottom:1px solid transparent}
+nav.main>a:hover,nav.main>div>button:hover,nav.main [aria-current=page]{border-bottom-color:var(--ink)}
+.icons{display:flex;justify-content:flex-end;gap:6px;align-items:center}
+.ib{position:relative;width:42px;height:42px;display:grid;place-items:center;background:none;border:0;cursor:pointer;text-decoration:none;border-radius:50%}
+.ib:hover{background:var(--ivory)}.ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.4}
+.ib .n{position:absolute;top:4px;right:3px;min-width:17px;height:17px;border-radius:9px;background:var(--gold);color:#fff;font-size:10px;display:grid;place-items:center;font-weight:600;padding:0 4px}
+.ib .n:empty{display:none}
+.burger{display:none}
+.mega{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 20px 30px -24px rgba(0,0,0,.25);display:none}
+.has-mega:hover .mega,.has-mega:focus-within .mega,.mega.open{display:block}
+.mega .wrap{display:grid;grid-template-columns:1fr 1fr 1.3fr 1.3fr;gap:40px;padding-top:34px;padding-bottom:38px}
+.mega h4{font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 14px;font-weight:600}
+.mega ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}.mega li a{text-decoration:none;color:var(--ink2)}.mega li a:hover{color:var(--ink)}
+.mtile{text-decoration:none;display:block}.mtile img{aspect-ratio:4/3;object-fit:cover;width:100%;margin-bottom:10px}
+.mtile span{font-family:var(--serif);font-size:20px}
+@media(max-width:1000px){nav.main{display:none}.burger{display:grid}.hrow{grid-template-columns:auto 1fr auto}.brand .w{font-size:24px;letter-spacing:.24em}.brand .s{font-size:8px;letter-spacing:.3em}}
+.drawer-nav{position:fixed;inset:0;z-index:60;display:none}
+.drawer-nav.open{display:block}
+.drawer-nav .bk{position:absolute;inset:0;background:rgba(20,18,15,.45)}
+.drawer-nav .pn{position:absolute;left:0;top:0;bottom:0;width:min(360px,88vw);background:#fff;padding:22px 26px;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.drawer-nav .pn a{padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+
+/* views */
+[hidden]{display:none!important}
+main{min-height:60vh}
+section{padding:clamp(48px,7vw,96px) 0}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:34px;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(32px,4vw,46px)}
+.center{text-align:center}.center .sec-h{justify-content:center;flex-direction:column;align-items:center}
+
+/* hero */
+.hero{position:relative;min-height:min(86vh,760px);display:grid;align-items:end;color:#fff;overflow:hidden;background:#0d0c0b}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;opacity:.88;transform:scale(1.04);animation:kb 14s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,9,8,.82) 0%,rgba(10,9,8,.35) 55%,rgba(10,9,8,0) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:clamp(48px,9vh,96px);width:100%}
+.hero h1{font-size:clamp(46px,7vw,92px);font-weight:400;max-width:15ch;margin:14px 0 18px}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.hero p{max-width:440px;color:#e9e2d6;font-size:16px;margin:0 0 28px}
+.hero .eyebrow{color:#e6dccb}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.ratecard{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(48px,9vh,96px);z-index:3;background:rgba(255,255,255,.96);color:var(--ink);padding:20px 22px;min-width:260px;border-radius:var(--r)}
+.ratecard .eyebrow{color:var(--ink2)}
+.ratecard .v{font-family:var(--serif);font-size:34px;margin:6px 0 2px}
+.ratecard small{display:block;color:var(--mute);font-size:12px}
+.ratecard .chg{font-size:12px;font-weight:500}
+.up{color:#9b2c1f}.dn{color:var(--ok)}
+@media(max-width:860px){.ratecard{position:relative;right:auto;bottom:auto;margin:0 clamp(16px,3vw,40px) 0;transform:translateY(-30px)}.hero::after{background:linear-gradient(0deg,rgba(10,9,8,.85) 10%,rgba(10,9,8,.2) 70%)}}
+
+/* rate strip */
+.strip{border-bottom:1px solid var(--line);background:var(--ivory)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr) auto;align-items:center}
+.strip .c{padding:18px 16px;border-right:1px solid var(--line)}
+.strip .c b{font-family:var(--serif);font-size:22px;font-weight:500;display:block}
+.strip .c span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.strip .c small{color:var(--mute);font-size:12px}
+.strip .go{padding:0 0 0 20px}
+@media(max-width:860px){.strip .wrap{grid-template-columns:1fr 1fr}.strip .c:nth-child(2n){border-right:0}.strip .c{border-bottom:1px solid var(--line)}.strip .go{grid-column:1/-1;padding:14px 0}}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.cat{text-decoration:none;text-align:center}
+.cat .im{aspect-ratio:1;overflow:hidden;border-radius:50%;background:#111;margin-bottom:14px}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.cat:hover img{transform:scale(1.07)}
+.cat b{font-family:var(--serif);font-size:21px;font-weight:500;display:block}
+.cat small{color:var(--mute);font-size:12px;letter-spacing:.06em}
+@media(max-width:860px){.cats{grid-template-columns:repeat(5,42%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.cat{scroll-snap-align:start}}
+
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 20px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr;gap:26px 12px}}
+.pc{position:relative}
+.pc .im{position:relative;aspect-ratio:1;overflow:hidden;background:#0f0e0d;display:block}
+.pc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform .9s}
+.pc .im img.b{opacity:0}
+.pc:hover .im img.b{opacity:1}.pc:hover .im img{transform:scale(1.04)}
+.pc .badge{position:absolute;left:10px;top:10px;z-index:2;background:#fff;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;font-weight:600}
+.pc .badge.mto{background:var(--ivory);color:var(--warn)}
+.pc .heart{position:absolute;right:8px;top:8px;z-index:2;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.92);border:0;display:grid;place-items:center;cursor:pointer}
+.pc .heart svg{width:17px;height:17px;stroke:var(--ink);fill:none;stroke-width:1.5}
+.pc .heart[aria-pressed=true] svg{fill:var(--gold);stroke:var(--gold)}
+.pc .qa{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;opacity:0;transform:translateY(8px);transition:.3s;min-height:42px;font-size:11px}
+.pc:hover .qa,.pc:focus-within .qa{opacity:1;transform:none}
+@media(hover:none){.pc .qa{display:none}}
+.pc .info{padding-top:14px}
+.pc h3{font-size:20px;font-weight:500;margin-bottom:4px}
+.pc h3 a{text-decoration:none}
+.pc .meta{font-size:12px;color:var(--mute);letter-spacing:.04em}
+.pc .pr{margin-top:6px;font-weight:500;font-size:15px}
+.pc .bd{font-size:12px;color:var(--ink2)}
+
+/* editorial */
+.split{display:grid;grid-template-columns:1.1fr 1fr;min-height:560px;background:var(--ivory)}
+.split.rev{grid-template-columns:1fr 1.1fr}.split.rev .tx{order:-1}
+.split .ph{position:relative;overflow:hidden;background:#0d0c0b}.split .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split .tx{padding:clamp(36px,6vw,90px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.split h2{font-size:clamp(34px,4vw,52px)}
+.split p{color:var(--ink2);max-width:460px;margin:0}
+@media(max-width:860px){.split,.split.rev{grid-template-columns:1fr}.split .ph{min-height:360px}.split.rev .tx{order:0}}
+.usp{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;text-align:center}
+.usp div{padding:6px 10px}.usp svg{width:30px;height:30px;stroke:var(--gold);fill:none;stroke-width:1.2;margin:0 auto 12px}
+.usp h3{font-size:21px;margin-bottom:6px}.usp p{margin:0;color:var(--ink2);font-size:14px}
+@media(max-width:860px){.usp{grid-template-columns:1fr 1fr}}
+.calc-teaser{background:var(--ink);color:#efe7d8}
+.calc-teaser .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.calc-teaser h2{font-size:clamp(34px,4vw,50px);color:#fff}
+.calc-teaser p{color:#cfc6b7}
+.formula{font-family:var(--serif);font-size:clamp(20px,2.2vw,28px);color:var(--gold2);border-top:1px solid #3a3631;border-bottom:1px solid #3a3631;padding:22px 0;margin:20px 0}
+@media(max-width:860px){.calc-teaser .wrap{grid-template-columns:1fr}}
+.news{text-align:center;background:var(--sand)}
+.news form{display:flex;gap:0;max-width:520px;margin:22px auto 0;border:1px solid var(--ink)}
+.news input,.news select{flex:1;border:0;padding:0 16px;min-height:50px;background:#fff;min-width:0}
+.news select{flex:0 0 96px;border-right:1px solid var(--line)}
+
+/* shop */
+.pagehead{padding:46px 0 24px;border-bottom:1px solid var(--line);text-align:center}
+.pagehead h1{font-size:clamp(38px,5vw,60px)}
+.crumb{font-size:12px;color:var(--mute);letter-spacing:.06em;margin-bottom:10px}.crumb a{text-decoration:none}
+.toolbar{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:30px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 15px;font-size:12px;letter-spacing:.08em;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sel{border:1px solid var(--line);background:#fff;min-height:40px;padding:0 12px;font-size:13px;border-radius:var(--r)}
+.count{font-size:12px;color:var(--mute);letter-spacing:.06em}
+.empty{padding:60px 0;text-align:center;color:var(--ink2)}
+
+/* product page */
+.pdp{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,64px);padding:30px 0 70px}
+.gal{display:grid;grid-template-columns:84px 1fr;gap:14px;align-self:start;position:sticky;top:100px}
+.thumbs{display:flex;flex-direction:column;gap:10px}
+.thumbs button{padding:0;border:1px solid transparent;background:none;cursor:pointer;aspect-ratio:1;overflow:hidden}
+.thumbs button[aria-current=true]{border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.mainimg{position:relative;aspect-ratio:1;overflow:hidden;background:#0f0e0d;cursor:zoom-in}
+.mainimg img{width:100%;height:100%;object-fit:cover;transition:transform .2s}
+.mainimg.z img{transform:scale(1.9)}
+@media(max-width:900px){.pdp{grid-template-columns:1fr}.gal{position:static;grid-template-columns:1fr}.thumbs{flex-direction:row;order:2}.thumbs button{width:70px}}
+.pinfo h1{font-size:clamp(34px,3.6vw,46px);margin-bottom:8px}
+.sku{font-size:12px;color:var(--mute);letter-spacing:.08em}
+.bigp{font-size:26px;font-weight:500;margin:18px 0 2px}
+.note{font-size:12.5px;color:var(--mute)}
+table.brk{width:100%;border-collapse:collapse;margin:16px 0 8px;font-size:14px}
+table.brk td{padding:9px 0;border-bottom:1px solid var(--line)}table.brk td:last-child{text-align:right;white-space:nowrap}
+table.brk tr.t td{font-weight:600;border-bottom:0;border-top:1px solid var(--ink)}
+table.brk tr.alt td{color:var(--ink2)}
+.avail{display:inline-flex;align-items:center;gap:8px;font-size:13px;margin:14px 0 6px}
+.avail i{width:8px;height:8px;border-radius:50%;background:var(--ok)}.avail.mto i{background:var(--warn)}
+.field{margin:16px 0}
+.lbl{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;margin-bottom:8px}
+.inp{color:var(--ink);width:100%;border:1px solid var(--line);min-height:46px;padding:0 14px;background:#fff;border-radius:var(--r)}
+.inp:focus{border-color:var(--ink);outline:none}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.sizes button{min-width:48px;height:42px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px}
+.sizes button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
+.opt input{accent-color:var(--ink);width:17px;height:17px}.opt b{margin-left:auto;font-weight:500}
+.qty{display:inline-flex;border:1px solid var(--line);height:48px}
+.qty button{width:42px;border:0;background:#fff;cursor:pointer;font-size:18px}.qty span{width:36px;display:grid;place-items:center}
+.buy{display:flex;gap:10px;margin-top:18px}.buy .btn{flex:1}
+.acc details{border-bottom:1px solid var(--line)}.acc summary{padding:16px 0;cursor:pointer;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+.acc summary::after{content:"+";font-size:18px;font-weight:300}.acc details[open] summary::after{content:"–"}
+.acc details p{margin:0 0 16px;color:var(--ink2);font-size:14px}
+.datebox{background:var(--ivory);padding:16px 18px;margin:18px 0;border-radius:var(--r)}
+.datebox .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.datebox input{flex:1;min-width:150px}
+.datebox .res{margin-top:10px;font-size:14px}
+.sticky-buy{position:fixed;left:0;right:0;bottom:0;z-index:35;background:#fff;border-top:1px solid var(--line);padding:10px 16px;display:none;gap:12px;align-items:center}
+@media(max-width:900px){body[data-v=product] .sticky-buy{display:flex}body[data-v=product] .wa{bottom:82px}}
+.sticky-buy b{font-weight:500}.sticky-buy .btn{flex:1;min-height:44px}
+
+/* rate & calculator */
+.rate-top{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.rate-top .k{background:#fff;padding:22px}
+.rate-top .k b{white-space:nowrap;font-family:var(--serif);font-size:clamp(22px,5.5vw,30px);font-weight:500;display:block;margin:4px 0}
+.rate-top .k small{color:var(--mute);font-size:12px;display:block}
+@media(max-width:860px){.rate-top{grid-template-columns:1fr 1fr}.rate-top .k{padding:16px 14px}}
+@media(max-width:600px){.hist th:nth-child(3),.hist td:nth-child(3){display:none}.hist td,.hist th{padding:10px 4px;white-space:nowrap}.hist{font-size:13px}}
+@media(max-width:480px){.two{grid-template-columns:1fr;gap:0}}
+.stamp{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin:14px 0 0}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ok)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.chart{border:1px solid var(--line);padding:18px 18px 8px;margin-top:30px;position:relative}
+.chart .hd{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.chart svg{width:100%;height:240px;display:block;cursor:crosshair;touch-action:pan-y}
+.chart .tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:6px 9px;border-radius:2px;white-space:nowrap;transform:translate(-50%,-120%);display:none}
+.calc{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:44px}
+@media(max-width:900px){.calc{grid-template-columns:1fr}}
+.calc .panel{border:1px solid var(--line);padding:clamp(20px,3vw,34px)}
+.calc .res{background:var(--ink);color:#efe7d8;padding:clamp(20px,3vw,34px);align-self:start;position:sticky;top:96px}
+.calc .res h3{color:#fff;font-size:26px}
+.calc .res .tot{font-family:var(--serif);font-size:clamp(40px,5vw,56px);color:#fff;margin:6px 0}
+.calc .res table.brk td{border-color:#3a3631}.calc .res table.brk tr.t td{border-top-color:#efe7d8}
+.calc .res .note{color:#b5ac9d}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:#fff;padding:0 16px;min-height:42px;cursor:pointer;font-size:13px;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.qchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.qchips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font-size:12px;cursor:pointer}
+.qchips button:hover{border-color:var(--ink)}
+.cmp{margin-top:18px;padding-top:16px;border-top:1px solid #3a3631}
+.cmp .diff{font-size:20px;font-family:var(--serif)}
+.cmp .diff.up{color:#f0a493}.cmp .diff.dn{color:#9fd3b5}
+.hist{width:100%;border-collapse:collapse;font-size:14px;margin-top:16px}
+.hist th{text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);font-weight:600;padding:10px 8px;border-bottom:1px solid var(--ink)}
+.hist td{padding:10px 8px;border-bottom:1px solid var(--line)}.hist td:not(:first-child),.hist th:not(:first-child){text-align:right}
+.hist tr{cursor:pointer}.hist tr:hover td{background:var(--ivory)}
+.team{margin-top:40px;border:1px dashed var(--line);padding:18px 20px}
+.team summary{cursor:pointer;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.team form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.team .inp{flex:1;min-width:150px}
+
+/* bag drawer */
+.bag{position:fixed;inset:0;z-index:70;display:none}
+.bag.open{display:block}
+.bag .bk{position:absolute;inset:0;background:rgba(20,18,15,.45);animation:fade .25s}
+.bag .pn{position:absolute;right:0;top:0;bottom:0;width:min(440px,100vw);background:#fff;display:flex;flex-direction:column;animation:slide .3s ease-out}
+@keyframes slide{from{transform:translateX(100%)}}@keyframes fade{from{opacity:0}}
+.bag header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.bag header h2{font-size:26px}
+.bag .items{flex:1;overflow:auto;padding:8px 24px}
+.li{display:grid;grid-template-columns:84px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.li img{aspect-ratio:1;object-fit:cover;width:84px}
+.li h4{font-family:var(--serif);font-size:19px;font-weight:500;margin:0}
+.li .d{font-size:12px;color:var(--mute)}
+.li .rm{background:none;border:0;font-size:12px;text-decoration:underline;cursor:pointer;color:var(--ink2);padding:0}
+.li .q{display:inline-flex;border:1px solid var(--line);margin-top:8px}.li .q button{width:28px;height:28px;border:0;background:#fff;cursor:pointer}.li .q span{width:26px;display:grid;place-items:center;font-size:13px}
+.bag footer{padding:20px 24px;border-top:1px solid var(--line);background:var(--ivory)}
+.bag footer .row{display:flex;justify-content:space-between;margin-bottom:6px}
+.bag footer .tot{font-size:18px;font-weight:600}
+
+/* checkout */
+.co{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,4vw,60px);padding:30px 0 80px}
+@media(max-width:900px){.co{grid-template-columns:1fr}}
+.co .sum{background:var(--ivory);padding:26px;align-self:start;position:sticky;top:96px}
+.radio{display:flex;gap:10px;flex-wrap:wrap}
+.radio label{flex:1;min-width:150px;border:1px solid var(--line);padding:13px 14px;cursor:pointer;display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.radio label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.radio input{accent-color:var(--ink);margin-top:3px}
+.err{color:#9b2c1f;font-size:12.5px;margin-top:5px;display:none}.field.bad .err{display:block}.field.bad .inp{border-color:#9b2c1f}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:30px 0;counter-reset:s}
+.steps div{position:relative;text-align:center;font-size:12px;color:var(--mute);padding-top:30px}
+.steps div::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:11px;z-index:1}
+.steps div::after{content:"";position:absolute;top:12px;left:-50%;right:50%;height:1px;background:var(--line)}
+.steps div:first-child::after{display:none}
+.steps .on{color:var(--ink)}.steps .on::before{background:var(--ink);color:#fff;border-color:var(--ink)}.steps .on::after{background:var(--ink)}
+.box{border:1px solid var(--line);padding:26px;max-width:760px;margin:0 auto}
+
+/* misc */
+.faq{max-width:820px;margin:0 auto}
+.prose{max-width:760px;margin:0 auto;color:var(--ink2)}.prose h2{color:var(--ink);font-size:32px;margin:36px 0 12px}
+footer.site{background:var(--ink);color:#cfc6b7;padding:64px 0 30px;font-size:14px}
+footer.site .fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px}
+footer.site h4{color:#fff;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 16px;font-weight:600}
+footer.site nav{display:grid;gap:9px}footer.site a{text-decoration:none;color:#cfc6b7}footer.site a:hover{color:#fff}
+footer.site .w{font-family:var(--serif);font-size:30px;letter-spacing:.3em;color:#fff}
+footer.site .cp{border-top:1px solid #3a3631;margin-top:44px;padding-top:22px;font-size:12px;color:#9d9486;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:860px){footer.site .fg{grid-template-columns:1fr 1fr}footer.site .fg>div:first-child{grid-column:1/-1}}
+.wa{position:fixed;right:20px;bottom:20px;z-index:36;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4);transition:transform .2s}
+.wa:hover{transform:scale(1.06)}
+.toast{position:fixed;left:50%;top:96px;transform:translate(-50%,-12px);opacity:0;background:var(--ink);color:#fff;padding:12px 22px;font-size:13px;letter-spacing:.04em;z-index:90;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.search{position:fixed;inset:0;z-index:80;background:rgba(255,255,255,.98);display:none;overflow:auto}
+.search.open{display:block}
+.search .bar{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--ink);margin:40px 0 26px}
+.search .bar input{flex:1;border:0;font-family:var(--serif);font-size:clamp(26px,4vw,40px);padding:10px 0;background:transparent;outline:none}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+.gf{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:end;max-width:900px;margin:0 auto 34px}
+@media(max-width:760px){.gf{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-v="home">
+<a class="sr" href="#main">Skip to content</a>
+<div class="ann" role="region" aria-label="Today's gold rate"><div class="wrap">
+ <span class="side" id="clock">Karachi</span>
+ <span class="mid" id="annmid">Today's gold rate</span>
+ <span class="side">Insured delivery across Karachi</span>
+</div></div>
+
+<header class="top"><div class="wrap hrow">
+ <div style="display:flex;align-items:center;gap:6px">
+  <button class="ib burger" id="burger" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  <nav class="main" aria-label="Main">
+   <div class="has-mega"><button aria-haspopup="true" id="shopbtn">Shop</button>
+    <div class="mega" id="mega"><div class="wrap">
+     <div><h4>Categories</h4><ul id="megacats"></ul></div>
+     <div><h4>Shop by purity</h4><ul><li><a href="#shop/all/22">22K gold</a></li><li><a href="#shop/all/21">21K gold</a></li><li><a href="#shop/all/18">18K gold</a></li><li><a href="#shop/all/0/in">Ready to ship</a></li><li><a href="#gifts">Gift finder</a></li></ul></div>
+     <a class="mtile" href="#shop/necklaces"><img src="img/name-3.jpg" alt="" loading="lazy"><span>Personalised names</span></a>
+     <a class="mtile" href="#shop/earrings"><img src="img/flower-2.jpg" alt="" loading="lazy"><span>Earrings to gift</span></a>
+    </div></div>
+   </div>
+   <a href="#rate">Gold Rate &amp; Calculator</a>
+   <a href="#about">About</a>
+   <a href="#help">Help</a>
+  </nav>
+ </div>
+ <a class="brand" href="#home" aria-label="Minimalistic Khazana Jewelers, home"><span class="w">KHAZANA</span><span class="s">Minimalistic · Jewelers</span></a>
+ <div class="icons">
+  <button class="ib" id="searchbtn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <a class="ib" href="#wishlist" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span class="n" id="wn"></span></a>
+  <button class="ib" id="bagbtn" aria-label="Shopping bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="n" id="bn"></span></button>
+ </div>
+</div></header>
+
+<div class="drawer-nav" id="dnav"><div class="bk" data-close></div><div class="pn">
+ <button class="ib" data-close aria-label="Close menu" style="align-self:flex-end"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+ <a href="#shop">Shop all</a><span id="dcats" style="display:contents"></span><a href="#rate">Gold rate &amp; calculator</a><a href="#gifts">Gift finder</a><a href="#wishlist">Wishlist</a><a href="#track">Track reservation</a><a href="#about">About</a><a href="#help">Help</a>
+</div></div>
+
+<main id="main">
+<!-- HOME -->
+<div data-view="home">
+ <div class="hero">
+  <img class="bg" src="img/name-3-wide.jpg" alt="A gold name necklace worn with a black top">
+  <div class="wrap">
+   <div class="eyebrow">Fine gold jewellery · Karachi</div>
+   <h1>See the rate. <em>See the charges.</em></h1>
+   <p>Every piece is priced from today's gold rate, its weight and purity, with the making charge shown line by line. Nothing hidden.</p>
+   <div class="acts"><a class="btn light" href="#shop">Shop jewellery</a><a class="btn ghost" style="color:#fff;border-color:#fff" href="#rate">Gold price calculator</a></div>
+  </div>
+  <div class="ratecard"><div class="eyebrow">24K gold today</div><div class="v" id="hv">–</div><small id="hs">–</small><span class="chg" id="hc"></span></div>
+ </div>
+ <div class="strip"><div class="wrap" id="strip"></div></div>
+
+ <section class="center"><div class="wrap">
+  <div class="sec-h"><div class="eyebrow">Shop by category</div><h2>Find your piece</h2></div>
+  <div class="cats" id="cats"></div>
+ </div></section>
+
+ <section style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><div><div class="eyebrow">Our collection</div><h2>Bestsellers</h2></div><a class="link" href="#shop">View all</a></div>
+  <div class="grid" id="best"></div>
+ </div></section>
+
+ <div class="split reveal">
+  <div class="ph"><img src="img/name-2-wide.jpg" alt="A gold name necklace spelling a name, laid on black satin" loading="lazy"></div>
+  <div class="tx"><div class="eyebrow">Personalised</div><h2>Your name, in 21K gold</h2><p>Spell a name of up to eight letters, or choose an initial in a halo of white stones. Made to order in our Karachi workshop in about 7 to 10 days.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#p/RDJ-NCK-009">Create a name necklace</a><a class="btn ghost" href="#p/RDJ-PND-006">Initial pendant</a></div></div>
+ </div>
+
+ <section><div class="wrap"><div class="usp">
+  <div><svg viewBox="0 0 32 32"><path d="M16 3 5 8v7c0 7 5 12 11 14 6-2 11-7 11-14V8L16 3Z"/><path d="m11 16 4 4 7-8"/></svg><h3>Hallmarked purity</h3><p>A hallmark or purity certificate with every piece.</p></div>
+  <div><svg viewBox="0 0 32 32"><path d="M6 6h20v20H6z"/><path d="M10 12h12M10 17h12M10 22h7"/></svg><h3>Open price breakdown</h3><p>Gold value, making charge and stones, shown separately.</p></div>
+  <div><svg viewBox="0 0 32 32"><path d="M3 9h17v13H3zM20 13h5l4 4v5h-9"/><circle cx="9" cy="24" r="2.5"/><circle cx="24" cy="24" r="2.5"/></svg><h3>Insured delivery</h3><p>Anywhere in Karachi, or collect from us.</p></div>
+  <div><svg viewBox="0 0 32 32"><path d="M26 16a10 10 0 1 1-3-7.1"/><path d="M26 5v5h-5"/></svg><h3>7-day exchange</h3><p>Exchange ready-stock pieces within 7 days.</p></div>
+ </div></div></section>
+
+ <div class="calc-teaser"><section><div class="wrap">
+  <div><div class="eyebrow" style="color:var(--gold2)">Gold price calculator</div><h2>Price any piece, on any date</h2><p>Pick a date and the calculator uses that day's published 24K rate. Compare two dates to see how much the gold rate changed a price.</p>
+   <div class="formula">Price = weight × purity rate + making charge + stones</div>
+   <a class="btn light" href="#rate">Open the calculator</a></div>
+  <form id="qform" class="panel" style="background:#211f1c;padding:28px;border:1px solid #3a3631" onsubmit="return false">
+   <div class="two"><div class="field"><label class="lbl" for="qd" style="color:#cfc6b7">Date</label><input class="inp" type="date" id="qd"></div>
+   <div class="field"><label class="lbl" for="qk" style="color:#cfc6b7">Purity</label><select class="inp" id="qk"><option value="24">24K</option><option value="22" selected>22K</option><option value="21">21K</option><option value="18">18K</option></select></div></div>
+   <div class="two"><div class="field"><label class="lbl" for="qw" style="color:#cfc6b7">Weight (grams)</label><input class="inp" id="qw" type="number" min="0" step="0.1" value="10" inputmode="decimal"></div>
+   <div class="field"><label class="lbl" for="qm" style="color:#cfc6b7">Making (Rs per gram)</label><input class="inp" id="qm" type="number" min="0" step="50" value="1200" inputmode="numeric"></div></div>
+   <div style="font-family:var(--serif);font-size:44px;color:#fff" id="qout">–</div><div class="note" id="qsub" style="color:#b5ac9d"></div>
+  </form>
+ </div></section></div>
+
+ <div class="split rev reveal">
+  <div class="ph"><img src="img/flower-2-wide.jpg" alt="Gold flower stud earrings with a green centre stone in a black velvet box" loading="lazy"></div>
+  <div class="tx"><div class="eyebrow">Gifting</div><h2>Gifts for every budget</h2><p>Tell us the occasion and your budget. The gift finder suggests pieces that fit, at today's rate, with gift packaging for Rs 500.</p><div><a class="btn" href="#gifts">Open the gift finder</a></div></div>
+ </div>
+
+ <section class="news"><div class="wrap">
+  <div class="eyebrow">Price alerts</div><h2 style="font-size:clamp(30px,4vw,44px);margin-top:8px">Know when gold dips</h2>
+  <p style="color:var(--ink2);margin:10px auto 0;max-width:520px">Choose a purity and a price per gram. We'll send you a WhatsApp message when the published rate falls below it.</p>
+  <form id="alform" onsubmit="return false"><label class="sr" for="alk">Purity</label><select id="alk"><option>22</option><option>21</option><option>18</option><option>24</option></select><label class="sr" for="alv">Alert price per gram</label><input id="alv" type="number" inputmode="numeric" placeholder="Rs per gram"><a class="btn walink2" id="alwa" target="_blank" rel="noopener">Set alert</a></form>
+ </div></section>
+</div>
+
+<!-- SHOP -->
+<div data-view="shop" hidden>
+ <div class="pagehead"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Shop</div><h1 id="shoptitle">All jewellery</h1><p class="note" id="shopnote" style="margin-top:8px"></p></div></div>
+ <div class="wrap">
+  <div class="toolbar"><div class="chips" id="shopcats"></div>
+   <div class="filters">
+    <label class="sr" for="fk">Purity</label><select class="sel" id="fk"><option value="0">Any purity</option><option value="22">22K</option><option value="21">21K</option><option value="18">18K</option></select>
+    <label class="sr" for="fa">Availability</label><select class="sel" id="fa"><option value="">Any availability</option><option value="in">Ready to ship</option><option value="mto">Made to order</option></select>
+    <label class="sr" for="fp">Price</label><select class="sel" id="fp"><option value="0">Any price</option><option value="200000">Under Rs 200,000</option><option value="400000">Under Rs 400,000</option><option value="700000">Under Rs 700,000</option></select>
+    <label class="sr" for="fs">Sort</label><select class="sel" id="fs"><option value="feat">Featured</option><option value="pa">Price, low to high</option><option value="pd">Price, high to low</option><option value="w">Weight, light first</option></select>
+   </div></div>
+  <div class="count" id="shopcount" style="margin:-14px 0 18px"></div>
+  <div class="grid" id="shopgrid"></div>
+  <div style="height:80px"></div>
+ </div>
+</div>
+
+<!-- PRODUCT -->
+<div data-view="product" hidden><div class="wrap">
+ <div class="crumb" id="pcrumb" style="margin-top:24px"></div>
+ <div class="pdp">
+  <div class="gal"><div class="thumbs" id="thumbs"></div><div class="mainimg" id="mainimg"><img id="pimg" alt=""></div></div>
+  <div class="pinfo" id="pinfo"></div>
+ </div>
+ <section style="padding-top:20px"><div class="sec-h"><h2>You may also like</h2></div><div class="grid" id="related"></div></section>
+</div>
+ <div class="sticky-buy"><div><div class="note" id="sbn"></div><b id="sbp"></b></div><button class="btn" id="sbadd">Add to bag</button></div>
+</div>
+
+<!-- RATE + CALCULATOR -->
+<div data-view="rate" hidden>
+ <div class="pagehead"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Gold rate</div><h1>Gold Rate &amp; Calculator</h1><p class="note" style="margin-top:8px">Today's rate is the 24K rate per tola from <a href="https://gold.pk/gold-rates-pakistan.php" target="_blank" rel="noopener">gold.pk</a> (Karachi Sarafa market). Earlier dates with no gold.pk figure use the APGJSA association rate, so they can differ from the market by a few thousand rupees. 22K, 21K and 18K are 24K × karat ÷ 24. 1 tola = 11.664 g.</p></div></div>
+ <section style="padding-top:36px"><div class="wrap">
+  <div class="rate-top" id="ratetop"></div>
+  <div class="stamp"><span class="live"><i></i>Live</span><span id="rstamp"></span></div>
+
+  <div class="chart"><div class="hd"><div><div class="eyebrow">24K per tola</div><div class="note" id="chartnote">Hover or tap a day to see its rate. Click to use it in the calculator.</div></div>
+   <div class="seg" id="range"><button data-r="7">1W</button><button data-r="31" aria-pressed="true">1M</button><button data-r="999">All</button></div></div>
+   <svg id="svg" role="img" aria-label="Chart of the 24K gold rate per tola by day"></svg><div class="tip" id="tip"></div></div>
+
+  <div class="calc" id="calc">
+   <form class="panel" id="cform" onsubmit="return false">
+    <h2 style="font-size:34px;margin-bottom:4px">Price calculator</h2><p class="note" style="margin:0 0 10px">Choose any date from 5 Oct 2026 to today. Prices use that day's published rate.</p>
+    <div class="field"><label class="lbl" for="cp">Start from one of our pieces (optional)</label><select class="inp" id="cp"><option value="">My own piece</option></select></div>
+    <div class="field"><label class="lbl" for="cd">Date</label><input class="inp" type="date" id="cd"><div class="qchips" id="cdq"></div></div>
+    <div class="field"><span class="lbl">Purity</span><div class="seg" id="ck"><button type="button" data-v="24">24K</button><button type="button" data-v="22" aria-pressed="true">22K</button><button type="button" data-v="21">21K</button><button type="button" data-v="18">18K</button></div></div>
+    <div class="field"><span class="lbl">Weight</span><div class="seg" id="cu" style="margin-bottom:10px"><button type="button" data-v="g" aria-pressed="true">Grams</button><button type="button" data-v="t">Tola</button><button type="button" data-v="tmr">Tola · masha · ratti</button></div>
+     <div id="wg"><label class="sr" for="cw">Weight in grams</label><input class="inp" id="cw" type="number" min="0" step="0.01" value="10" inputmode="decimal"></div>
+     <div id="wt" hidden><label class="sr" for="ct">Weight in tola</label><input class="inp" id="ct" type="number" min="0" step="0.01" value="1" inputmode="decimal"></div>
+     <div id="wm" class="three" hidden><div><label class="note" for="ct1">Tola</label><input class="inp" id="ct1" type="number" min="0" value="0" inputmode="numeric"></div><div><label class="note" for="ct2">Masha (12 = 1 tola)</label><input class="inp" id="ct2" type="number" min="0" max="11" value="8" inputmode="numeric"></div><div><label class="note" for="ct3">Ratti (8 = 1 masha)</label><input class="inp" id="ct3" type="number" min="0" max="7" step="0.5" value="0" inputmode="decimal"></div></div>
+     <div class="note" id="wconv" style="margin-top:6px"></div></div>
+    <div class="two"><div class="field"><span class="lbl">Making charge</span><div class="seg" id="cmu"><button type="button" data-v="g" aria-pressed="true">Rs / gram</button><button type="button" data-v="p">% of gold</button></div></div>
+     <div class="field"><label class="lbl" for="cm">&nbsp;<span class="sr">Making charge amount</span></label><input class="inp" id="cm" type="number" min="0" step="50" value="1200" inputmode="decimal"></div></div>
+    <div class="two"><div class="field"><label class="lbl" for="cs">Stones (Rs)</label><input class="inp" id="cs" type="number" min="0" step="500" value="0" inputmode="numeric"></div>
+     <div class="field"><label class="lbl" for="cx">Other add-ons (Rs)</label><input class="inp" id="cx" type="number" min="0" step="100" value="0" inputmode="numeric"></div></div>
+    <label class="opt" style="border-top:1px solid var(--line)"><input type="checkbox" id="cc"><span>Compare with another date</span></label>
+    <div class="field" id="cd2w" hidden><label class="lbl" for="cd2">Compare date</label><input class="inp" type="date" id="cd2"><div class="qchips" id="cd2q"></div></div>
+   </form>
+   <div class="res" aria-live="polite">
+    <div class="eyebrow" style="color:var(--gold2)" id="rdate">Price</div>
+    <div class="tot" id="ctot">–</div><div class="note" id="crate"></div>
+    <table class="brk" id="cbrk"></table>
+    <div class="cmp" id="cmp" hidden></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn light" id="cwa" target="_blank" rel="noopener">Ask about this price</a><button class="btn ghost" style="color:#fff;border-color:#5a554e" id="ccopy" type="button">Copy breakdown</button></div>
+    <p class="note" style="margin-top:14px">Indicative price before tax and delivery. We confirm the final price at order and hold it for 24 hours.</p>
+   </div>
+  </div>
+
+  <h2 style="font-size:34px;margin-top:60px">Rate history</h2>
+  <p class="note">Rows marked (gold.pk) are gold.pk market rates. Other rows are published APGJSA association rates (Business Recorder and other reports), and the change is shown only between rates from the same source. Rates marked † are worked out from the reported daily change. On Sundays and days with no new rate, the last published rate applies. Click a row to use that date.</p>
+  <table class="hist"><thead><tr><th>Date</th><th>24K / tola</th><th>24K / gram</th><th>22K / gram</th><th>Change</th></tr></thead><tbody id="hist"></tbody></table>
+  <button class="btn ghost" id="histmore" style="margin-top:18px">Show all dates</button>
+
+  <details class="team"><summary>For our team: publish today's rate</summary>
+   <p class="note" id="teamnote">Enter the gold.pk 24K rate per tola for a date. Every price on the site updates at once.</p>
+   <form id="teamform"><input class="inp" type="date" id="td" aria-label="Rate date"><input class="inp" id="tv" type="number" inputmode="numeric" placeholder="24K rate per tola, e.g. 387336" aria-label="24K rate per tola"><button class="btn">Publish rate</button><button class="btn ghost" type="button" id="treset">Clear my rates</button></form>
+  </details>
+ </div></section>
+</div>
+
+<!-- GIFTS -->
+<div data-view="gifts" hidden>
+ <div class="pagehead"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Gift finder</div><h1>Gift finder</h1><p class="note" style="margin-top:8px">Pieces that fit your budget at today's rate.</p></div></div>
+ <section style="padding-top:36px"><div class="wrap">
+  <form class="gf" id="gform" onsubmit="return false">
+   <div><span class="lbl">Occasion</span><select class="inp" id="gocc"><option value="wedding">Wedding or nikkah</option><option value="eid">Eid</option><option value="birthday">Birthday</option><option value="anniv">Anniversary</option></select></div>
+   <div><span class="lbl">For</span><select class="inp" id="gwho"><option value="her">Her</option><option value="any">Anyone</option></select></div>
+   <div><label class="lbl" for="gb">Budget: <span id="gbo"></span></label><input id="gb" type="range" min="50000" max="1200000" step="10000" value="300000" style="width:100%;accent-color:var(--ink)"></div>
+  </form>
+  <div class="grid" id="ggrid"></div>
+ </div></section>
+</div>
+
+<!-- WISHLIST -->
+<div data-view="wishlist" hidden>
+ <div class="pagehead"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Wishlist</div><h1>Wishlist</h1></div></div>
+ <section style="padding-top:36px"><div class="wrap"><div class="grid" id="wgrid"></div></div></section>
+</div>
+
+<!-- CHECKOUT -->
+<div data-view="checkout" hidden><div class="wrap">
+ <div class="crumb" style="margin-top:24px"><a href="#home">Home</a> / Reserve</div>
+ <h1 style="font-size:clamp(36px,4vw,50px)">Reserve your pieces</h1>
+ <p class="note">No payment now. We confirm the final price and stock on WhatsApp, then hold the price for 24 hours.</p>
+ <div class="co">
+  <form id="coform" novalidate>
+   <div class="field"><label class="lbl" for="oname">Full name</label><input class="inp" id="oname" autocomplete="name" required><div class="err">Please enter your name.</div></div>
+   <div class="field"><label class="lbl" for="ophone">Mobile number</label><input class="inp" id="ophone" type="tel" inputmode="tel" placeholder="03XX XXXXXXX" autocomplete="tel" required><div class="err">Enter a Pakistani mobile number, like 0300 1234567.</div></div>
+   <div class="field"><span class="lbl">Delivery</span><div class="radio"><label><input type="radio" name="odel" value="delivery" checked><span><b>Insured delivery</b><br><span class="note">Anywhere in Karachi, 1 to 3 days after ready</span></span></label><label><input type="radio" name="odel" value="pickup"><span><b>Collect in store</b><br><span class="note">We message you when it's ready</span></span></label></div></div>
+   <div class="field" id="oaddrw"><label class="lbl" for="oaddr">Address and area</label><input class="inp" id="oaddr" autocomplete="street-address" placeholder="House, street, area, e.g. DHA Phase 6"><div class="err">Please enter your delivery address.</div></div>
+   <div class="field"><span class="lbl">Payment at confirmation</span><div class="radio"><label><input type="radio" name="opay" value="Bank transfer" checked><span>Bank transfer</span></label><label><input type="radio" name="opay" value="Cash on delivery"><span>Cash on delivery</span></label><label><input type="radio" name="opay" value="Card in store"><span>Card in store</span></label></div></div>
+   <div class="field"><label class="lbl" for="onote">Note (optional)</label><input class="inp" id="onote" placeholder="Ring size, gift message, best time to call"></div>
+   <button class="btn block" style="margin-top:10px">Reserve now</button>
+   <p class="note" style="margin-top:12px">This is a prototype store: no money is taken and your details stay in this browser.</p>
+  </form>
+  <aside class="sum"><h3 style="font-size:26px;margin-bottom:10px">Summary</h3><div id="cosum"></div></aside>
+ </div>
+</div></div>
+
+<!-- DONE -->
+<div data-view="done" hidden><section><div class="wrap"><div class="box center" id="donebox"></div></div></section></div>
+
+<!-- TRACK -->
+<div data-view="track" hidden>
+ <div class="pagehead"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Track</div><h1>Track a reservation</h1></div></div>
+ <section style="padding-top:36px"><div class="wrap"><form id="trform" style="display:flex;gap:10px;max-width:560px;margin:0 auto" onsubmit="return false"><label class="sr" for="trid">Reservation number</label><input class="inp" id="trid" placeholder="Reservation number, e.g. KZ-48213"><button class="btn">Track</button></form><div id="trout" style="margin-top:30px"></div></div></section>
+</div>
+
+<!-- ABOUT -->
+<div data-view="about" hidden>
+ <div class="split" style="min-height:480px"><div class="ph"><img src="img/eternity-3.jpg" alt="Close-up of a gold ring set with a large white stone" loading="lazy"></div>
+  <div class="tx"><div class="eyebrow">About us</div><h2>Gold pricing you can understand</h2><p>Minimalistic Khazana Jewelers is a Karachi gold jewellery brand built on one idea: buyers should see how a price is made. Gold rates move every day, yet most price tags never say what share is gold and what share is making charge.</p><p>So every piece we list shows its purity, weight, the day's gold rate, the making charge and any stones, and the price updates when the published rate changes.</p></div></div>
+ <section><div class="wrap prose">
+  <h2>How we price</h2><p>Price = weight × purity-adjusted rate + making charge + stone value. We take the daily 24K rate per tola from gold.pk (Karachi Sarafa market). 22K is 24K × 22 ÷ 24, 21K is × 21 ÷ 24, and 18K is × 18 ÷ 24. One tola is 11.664 grams.</p>
+  <h2>What we promise</h2><p>A hallmark or purity certificate with every piece. Clear availability: ready stock or made to order, with the waiting time. The price confirmed on WhatsApp before you pay, and held for 24 hours.</p>
+  <h2>Who we serve</h2><p>Families shopping for weddings and nikkahs, people buying gold as savings, and anyone looking for a gift. We start in Karachi with insured delivery and store pickup.</p>
+ </div></section>
+</div>
+
+<!-- HELP -->
+<div data-view="help" hidden>
+ <div class="pagehead"><div class="wrap"><div class="crumb"><a href="#home">Home</a> / Help</div><h1>Help</h1></div></div>
+ <section style="padding-top:36px"><div class="wrap faq acc" id="faq"></div></section>
+</div>
+</main>
+
+<footer class="site"><div class="wrap">
+ <div class="fg">
+  <div><div class="w">KHAZANA</div><p style="max-width:330px">Minimalistic Khazana Jewelers. Fine gold jewellery priced in the open from the daily gold rate. Karachi, Pakistan.</p><a class="walink" target="_blank" rel="noopener" style="color:#fff">Chat on WhatsApp →</a></div>
+  <div><h4>Shop</h4><nav id="fcats"></nav></div>
+  <div><h4>Help</h4><nav><a href="#rate">Gold rate &amp; calculator</a><a href="#track">Track reservation</a><a href="#help/delivery">Delivery and returns</a><a href="#help">FAQs</a></nav></div>
+  <div><h4>Company</h4><nav><a href="#about">About us</a><a href="#help/privacy">Privacy</a><a href="#help/terms">Terms</a><a href="#gifts">Gift finder</a></nav></div>
+ </div>
+ <div class="cp"><span>© 2026 Minimalistic Khazana Jewelers, Karachi.</span><span>Prices are indicative, based on the dated rate shown, and confirmed at order. Student prototype: no payments are taken.</span></div>
+</div></footer>
+
+<a class="wa walink" target="_blank" rel="noopener" aria-label="Chat with Khazana on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.2.3-.1.5.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.2.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.5Z"/></svg></a>
+
+<div class="bag" id="bag" role="dialog" aria-modal="true" aria-label="Shopping bag"><div class="bk" data-close></div><div class="pn">
+ <header><h2>Your bag</h2><button class="ib" data-close aria-label="Close bag"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
+ <div class="items" id="bagitems"></div>
+ <footer id="bagfoot"></footer>
+</div></div>
+
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="Search"><div class="wrap">
+ <div class="bar"><label class="sr" for="sq">Search jewellery</label><input id="sq" placeholder="Search rings, name necklace, RDJ-…" autocomplete="off"><button class="ib" data-close aria-label="Close search"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="grid" id="sres"></div>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+/* ================= config ================= */
+const WA_NUMBER=''; // store WhatsApp number in international form, e.g. '923001234567'. Empty = WhatsApp asks who to send to.
+const TOLA=11.664;
+const TZ='Asia/Karachi';
+/* APGJSA 24K rate per tola. [date, rate, derived(1)=worked out from reported daily change] */
+const RATES=[
+['2026-10-05',437536,1],['2026-10-06',437536],['2026-10-07',434436,1],['2026-10-08',435036],['2026-10-09',440936],['2026-10-10',442036,1],
+['2026-10-12',439936],['2026-10-13',440836],['2026-10-14',437836],['2026-10-16',440636],['2026-10-17',440636],['2026-10-19',439036,1],
+['2026-10-20',435436],['2026-10-21',434536],['2026-10-24',422036,1],['2026-10-26',423436],['2026-10-27',422136],['2026-10-28',425636],
+['2026-10-29',425636],['2026-10-30',420536,1],['2026-10-31',409736],['2026-11-02',412136,1],['2026-11-03',412136,1],['2026-11-04',426036],
+['2026-11-05',435636],['2026-11-06',429136],['2026-11-07',429136],['2026-11-09',432336],['2026-11-10',430836],['2026-11-11',427436],
+['2026-11-12',416536],['2026-11-13',411636],['2026-11-14',410936],['2026-11-16',408936],['2026-11-17',408936],['2026-11-18',398936],
+['2026-11-19',395236],['2026-11-20',379836],['2026-11-21',376336],['2026-11-23',384136],['2026-11-24',385436],['2026-11-25',373936],
+['2026-11-26',378636],['2026-11-27',390136],['2026-11-28',387836],['2026-11-30',388836],['2026-12-01',386936],['2026-12-02',384936],
+['2026-12-03',391536],['2026-12-04',387436],['2026-12-05',401936],['2026-12-07',399336],['2026-12-08',400536],['2026-12-09',398436],
+['2026-12-10',400636],['2026-12-11',389136],['2026-12-12',395536],['2026-12-14',390936],['2026-12-15',392736],['2026-12-16',390236],
+['2026-12-17',390236],['2026-12-18',387336]];
+/* gold.pk 24K rate per tola (Karachi Sarafa market). These override the association rate for the same date. */
+const GOLDPK=[['2026-12-18',401700]];
+const FIRST=RATES[0][0];
+
+const CATS=[
+ {id:'rings',n:'Rings',img:'eternity-1'},
+ {id:'necklaces',n:'Necklaces & Chains',img:'name-1'},
+ {id:'pendants',n:'Pendants',img:'initial-1'},
+ {id:'earrings',n:'Earrings',img:'flower-1'},
+ {id:'bangles',n:'Bangles',img:'bangle-1'}];
+/* SKUs 001-004 are from the business blueprint. 005-010 are the photographed collection; their weights, making charges and stone values are working assumptions. */
+const P=[
+ {sku:'RDJ-RNG-001',name:'Plain Gold Band Ring',cat:'rings',kt:22,w:5,mk:1500,st:0,av:'mto',avt:'Made to order, about 5 to 7 days',img:['ring-1','ring-2'],sizes:['8','10','12','14','16','18','20'],eng:true,desc:'A smooth, comfort-fit band with a softly rounded profile. Simple enough for every day, special enough for a nikkah.',det:'22K yellow gold · 5.0 g · 5 mm wide · comfort fit'},
+ {sku:'RDJ-CHN-002',name:'Classic Gold Chain',cat:'necklaces',kt:22,w:10,mk:1200,st:0,av:'in',avt:'Ready stock, 2 pieces',img:['chain-1','chain-2'],len:['18 in','20 in'],desc:'A fine cable chain that sits flat and catches the light. Wear it alone or with a pendant.',det:'22K yellow gold · 10.0 g · cable links · lobster clasp'},
+ {sku:'RDJ-BNG-003',name:'Gold Bangle (single)',cat:'bangles',kt:21,w:20,mk:1000,st:0,av:'mto',avt:'Made to order, about 7 to 10 days',img:['bangle-1','bangle-2'],sizes:['2.4','2.6','2.8','2.10'],eng:true,desc:'A solid round bangle with a softly flattened profile, comfortable for daily wear and made to stack.',det:'21K yellow gold · 20.0 g · solid round profile'},
+ {sku:'RDJ-EAR-004',name:'Gold Stud Earrings',cat:'earrings',kt:18,w:3,mk:1800,st:0,av:'in',avt:'Ready stock, 3 pairs',img:['earrings-1','earrings-2'],desc:'Flower studs with hand-set gold granules around a domed centre. Light, secure and easy to wear.',det:'18K yellow gold · 3.0 g the pair · push backs'},
+ {sku:'RDJ-RNG-005',name:'Solitaire Eternity Ring',cat:'rings',kt:18,w:6.5,mk:2200,st:145000,av:'mto',avt:'Made to order, about 10 to 14 days',img:['eternity-1','eternity-2','eternity-3'],sizes:['8','10','12','14','16','18'],eng:true,best:1,desc:'A raised round solitaire in a six-claw crown, on a band set all the way round with white stones.',det:'18K yellow gold · 6.5 g · round solitaire with eternity band · stone type and certificate confirmed at order'},
+ {sku:'RDJ-PND-006',name:'Initial Halo Pendant',cat:'pendants',kt:21,w:3.5,mk:1800,st:14000,av:'mto',avt:'Made to order, about 7 days',img:['initial-1'],letter:true,best:1,desc:'Your initial in polished gold, framed by a halo of white stones, on a fine chain.',det:'21K yellow gold · 3.5 g with chain · halo of white stones · 18 in chain'},
+ {sku:'RDJ-EAR-007',name:'Emerald Flower Studs',cat:'earrings',kt:21,w:4.2,mk:1800,st:22000,av:'in',avt:'Ready stock, 2 pairs',img:['flower-1','flower-2'],best:1,desc:'Four-petal flowers set with white stones around a green emerald-colour centre, with secure screw backs.',det:'21K yellow gold · 4.2 g the pair · screw backs · stones confirmed at order'},
+ {sku:'RDJ-RNG-008',name:'Aqua Oval Ring',cat:'rings',kt:18,w:2.4,mk:2000,st:18000,av:'in',avt:'Ready stock, 1 piece',img:['aqua-1','aqua-2','aqua-3'],sizes:['10','12','14'],best:1,desc:'A slim band with an oval aqua-blue stone and tiny white stones at each shoulder.',det:'18K yellow gold · 2.4 g · oval aqua-blue centre stone'},
+ {sku:'RDJ-NCK-009',name:'Custom Name Necklace',cat:'necklaces',kt:21,w:6,mk:1600,st:8000,av:'mto',avt:'Made to order, about 7 to 10 days',img:['name-1','name-2','name-3'],nameTxt:true,best:1,desc:'Your name in spaced gold capitals, with small white stones between the letters.',det:'21K yellow gold · about 6.0 g for 5 letters · up to 8 letters · 18 in chain'},
+ {sku:'RDJ-EAR-010',name:'Ruby Drop Earrings',cat:'earrings',kt:18,w:3.8,mk:2000,st:26000,av:'in',avt:'Ready stock, 2 pairs',img:['ruby-1'],best:1,desc:'A pear-shaped red drop below a column of white stones. Light enough for a full evening.',det:'18K yellow gold · 3.8 g the pair · stones confirmed at order'}];
+const ADD={eng:{n:'Engraving',p:1000},gift:{n:'Gift packaging',p:500},exp:{n:'Express delivery',p:800}};
+
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rs=n=>'Rs '+Math.round(n).toLocaleString('en-PK');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const waLink=t=>'https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(t);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2000)};
+const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:TZ});
+const fmtD=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const fmtS=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const addDays=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.toLocaleDateString('en-CA')};
+const img=n=>'img/'+n+'.jpg';
+const bySku=s=>P.find(p=>p.sku===s);
+$$('.walink').forEach(a=>a.href=waLink('Hi Khazana! I have a question about your jewellery.'));
+
+/* ================= rates ================= */
+let TEAM=store.get('kz2-team',{}); // date -> tola (set on this device, or from the shared store)
+let SHARED={};
+function allRates(){const m=new Map(RATES.map(r=>[r[0],{t:r[1],d:!!r[2],src:'APGJSA'}]));
+ for(const [d,v] of GOLDPK)m.set(d,{t:v,d:false,src:'gold.pk'});
+ for(const [d,v] of Object.entries(SHARED))m.set(d,{t:v,d:false,src:'gold.pk'});
+ for(const [d,v] of Object.entries(TEAM))m.set(d,{t:v,d:false,src:'gold.pk'});
+ return [...m.entries()].sort((a,b)=>a[0]<b[0]?-1:1).map(([date,v])=>({date,...v}))}
+let LIST=allRates();
+function rateOn(d){let hit=null;for(const r of LIST){if(r.date<=d)hit=r;else break}if(!hit)hit=LIST[0];return {...hit,asked:d,exact:hit.date===d}}
+const g24=r=>Math.round(r.t/TOLA),perg=(r,kt)=>Math.round(g24(r)*kt/24); // per-gram rates rounded to whole rupees, as jewellers quote them
+const nowRate=()=>rateOn(today());
+function prevOf(r){const i=LIST.findIndex(x=>x.date===r.date);return i>0?LIST[i-1]:null}
+function price(p,r,o={}){const gv=Math.round(p.w*perg(r,p.kt)),m=Math.round(p.w*p.mk),st=p.st||0;
+ let add=0;for(const k in (o.add||{}))if(o.add[k]&&ADD[k])add+=ADD[k].p;return{gv,m,st,add,tot:gv+m+st+add}}
+const rateLine=r=>`${r.src} 24K rate ${rs(r.t)}/tola, ${fmtS(r.date)}${r.exact?'':' (latest published on or before '+fmtS(r.asked)+')'}`;
+
+/* ================= header, clock, rates UI ================= */
+function clock(){const d=new Date();$('#clock').textContent='Karachi · '+d.toLocaleTimeString('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit'})+' · '+d.toLocaleDateString('en-GB',{timeZone:TZ,day:'numeric',month:'short'})}
+clock();setInterval(()=>{clock();if(today()!==clock.day){clock.day=today();renderRates()}},20000);clock.day=today();
+addEventListener('scroll',()=>document.body.classList.toggle('scrolled',scrollY>40),{passive:true});
+function chg(r){const p=prevOf(r);if(!p||p.src!==r.src)return'';const d=r.t-p.t;return d===0?'<span class="chg">No change from '+fmtS(p.date)+'</span>':`<span class="chg ${d>0?'up':'dn'}">${d>0?'▲':'▼'} ${rs(Math.abs(d))} since ${fmtS(p.date)}</span>`}
+function renderRates(){LIST=allRates();const r=nowRate();
+ $('#annmid').innerHTML=`24K <b>${rs(r.t)}</b>/tola · 22K <b>${rs(perg(r,22))}</b>/g · ${r.exact?'today':'rate of '+fmtS(r.date)} · <a href="#rate">Calculator</a>`;
+ $('#hv').textContent=rs(r.t)+' / tola';$('#hs').textContent=`${rs(g24(r))} per gram · ${r.src}, ${fmtD(r.date)}`;$('#hc').innerHTML=chg(r);
+ $('#strip').innerHTML=[24,22,21,18].map(k=>`<div class="c"><span>${k}K gold</span><b>${rs(perg(r,k))}<small> /g</small></b><small>${rs(r.t*k/24)} per tola</small></div>`).join('')+`<div class="go"><a class="link" href="#rate">Rate history</a></div>`;
+ $('#ratetop').innerHTML=[24,22,21,18].map(k=>`<div class="k"><span class="eyebrow">${k}K${k<24?' = 24K × '+k+' ÷ 24':''}</span><b>${rs(r.t*k/24)}</b><small>per tola · ${rs(perg(r,k))} per gram · ${rs(r.t*k/24/TOLA*10)} per 10 g</small></div>`).join('');
+ const p=prevOf(r);$('#rstamp').innerHTML=`${esc(r.src)} rate for ${fmtD(r.date)}${r.exact?'':', the latest published. Today is '+fmtD(today())+' and no new rate is out yet'}. ${chg(r)}`;
+ $('#alv').placeholder='e.g. '+Math.round(perg(r,22)*.97).toLocaleString('en-PK');
+ setDateBounds();renderHist();drawChart();qcalc();ccalc();renderAllProducts();}
+
+/* ================= product cards ================= */
+const heart=`<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>`;
+let WL=store.get('kz2-wish',[]);
+function card(p){const r=nowRate(),pr=price(p,r);const b=p.img[1]||p.img[0];
+ return `<article class="pc reveal in"><a class="im" href="#p/${p.sku}" aria-label="${esc(p.name)}"><img src="${img(p.img[0])}" alt="${esc(p.name)}" loading="lazy">${p.img[1]?`<img class="b" src="${img(b)}" alt="" loading="lazy">`:''}</a>
+ <span class="badge ${p.av==='mto'?'mto':''}">${p.av==='in'?'Ready to ship':'Made to order'}</span>
+ <button class="heart" data-wish="${p.sku}" aria-pressed="${WL.includes(p.sku)}" aria-label="Save ${esc(p.name)} to wishlist">${heart}</button>
+ ${p.letter||p.nameTxt||p.sizes||p.len?`<a class="btn qa light" href="#p/${p.sku}">Choose options</a>`:`<button class="btn qa light" data-quick="${p.sku}">Quick add</button>`}
+ <div class="info"><h3><a href="#p/${p.sku}">${esc(p.name)}</a></h3><div class="meta">${p.kt}K · ${p.w.toFixed(1)} g · ${p.sku}</div><div class="pr">${rs(pr.tot)}</div><div class="bd">Gold ${rs(pr.gv)} + making ${rs(pr.m)}${pr.st?' + stones '+rs(pr.st):''}</div></div></article>`}
+document.addEventListener('click',e=>{const w=e.target.closest('[data-wish]');if(w){e.preventDefault();const s=w.dataset.wish;WL=WL.includes(s)?WL.filter(x=>x!==s):[...WL,s];store.set('kz2-wish',WL);$$(`[data-wish="${s}"]`).forEach(b=>b.setAttribute('aria-pressed',WL.includes(s)));toast(WL.includes(s)?'Saved to your wishlist':'Removed from your wishlist');counts();if(view==='wishlist')renderWish();return}
+ const q=e.target.closest('[data-quick]');if(q){addBag({sku:q.dataset.quick,opt:{},add:{}},1);}});
+function renderAllProducts(){$('#best').innerHTML=P.filter(p=>p.best).slice(0,4).map(card).join('')+'';
+ $('#cats').innerHTML=CATS.map(c=>{const n=P.filter(p=>p.cat===c.id).length;return `<a class="cat" href="#shop/${c.id}"><div class="im"><img src="${img(c.img)}" alt="" loading="lazy"></div><b>${c.n}</b><small>${n} piece${n>1?'s':''}</small></a>`}).join('');
+ if(view==='shop')renderShop();if(view==='product')renderProduct();if(view==='gifts')renderGifts();if(view==='wishlist')renderWish();if(view==='checkout')renderCheckout();renderBag();}
+const catLinks=CATS.map(c=>`<a href="#shop/${c.id}">${c.n}</a>`).join('');
+$('#megacats').innerHTML=`<li><a href="#shop">Shop all</a></li>`+CATS.map(c=>`<li><a href="#shop/${c.id}">${c.n}</a></li>`).join('');
+$('#dcats').innerHTML=catLinks;$('#fcats').innerHTML=`<a href="#shop">All jewellery</a>`+catLinks;
+
+/* ================= shop ================= */
+let SH={cat:'all',kt:0,av:''};
+function renderShop(){const c=CATS.find(x=>x.id===SH.cat);$('#shoptitle').textContent=c?c.n:'All jewellery';
+ const r=nowRate();$('#shopnote').textContent=`Prices at the ${r.src} rate of ${fmtS(r.date)}: 24K ${rs(r.t)} per tola.`;
+ $('#shopcats').innerHTML=[{id:'all',n:'All'},...CATS].map(x=>`<button class="chip" data-c="${x.id}" aria-pressed="${SH.cat===x.id}">${x.n}</button>`).join('');
+ $('#fk').value=SH.kt;$('#fa').value=SH.av;
+ const fp=+$('#fp').value,fs=$('#fs').value;
+ let L=P.filter(p=>(SH.cat==='all'||p.cat===SH.cat)&&(!SH.kt||p.kt==SH.kt)&&(!SH.av||p.av===SH.av)&&(!fp||price(p,r).tot<=fp));
+ const T=p=>price(p,r).tot;if(fs==='pa')L.sort((a,b)=>T(a)-T(b));if(fs==='pd')L.sort((a,b)=>T(b)-T(a));if(fs==='w')L.sort((a,b)=>a.w-b.w);
+ $('#shopcount').textContent=L.length+' piece'+(L.length===1?'':'s');
+ $('#shopgrid').innerHTML=L.length?L.map(card).join(''):`<div class="empty" style="grid-column:1/-1"><p>Nothing matches these filters.</p><button class="btn ghost" id="clearf">Clear filters</button></div>`}
+$('#shopcats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)location.hash='shop/'+b.dataset.c+(SH.kt?'/'+SH.kt:'')+(SH.av?(SH.kt?'':'/0')+'/'+SH.av:'')});
+$('#fk').addEventListener('change',e=>{SH.kt=+e.target.value;renderShop()});$('#fa').addEventListener('change',e=>{SH.av=e.target.value;renderShop()});
+['fp','fs'].forEach(id=>$('#'+id).addEventListener('change',renderShop));
+$('#shopgrid').addEventListener('click',e=>{if(e.target.id==='clearf'){SH.kt=0;SH.av='';$('#fp').value='0';renderShop()}});
+
+/* ================= product page ================= */
+let CUR=null,SEL={};
+function pState(p){return SEL[p.sku]||(SEL[p.sku]={opt:{size:p.sizes?'':undefined,len:p.len?p.len[0]:undefined,text:'',letter:p.letter?'S':undefined,eng:''},add:{},q:1,img:0,cmp:''})}
+function optDesc(p,s){const b=[];if(s.opt.size)b.push('Size '+s.opt.size);if(s.opt.len)b.push(s.opt.len);if(p.letter)b.push('Initial '+s.opt.letter);if(p.nameTxt&&s.opt.text)b.push('Name "'+s.opt.text+'"');if(s.add.eng&&s.opt.eng)b.push('Engraved "'+s.opt.eng+'"');return b}
+function renderProduct(){const p=bySku(CUR);if(!p){location.hash='shop';return}const s=pState(p),r=nowRate(),pr=price(p,r,{add:s.add});const c=CATS.find(x=>x.id===p.cat);
+ document.title=p.name+' · Minimalistic Khazana Jewelers';
+ $('#pcrumb').innerHTML=`<a href="#home">Home</a> / <a href="#shop/${c.id}">${c.n}</a> / ${esc(p.name)}`;
+ $('#thumbs').innerHTML=p.img.length>1?p.img.map((m,i)=>`<button data-i="${i}" aria-current="${s.img===i}" aria-label="Photo ${i+1}"><img src="${img(m)}" alt=""></button>`).join(''):'';
+ $('#pimg').src=img(p.img[s.img]||p.img[0]);$('#pimg').alt=p.name;
+ const cmpD=s.cmp||(addDays(r.date,-30)<FIRST?FIRST:addDays(r.date,-30));
+ $('#pinfo').innerHTML=`<div class="eyebrow">${c.n}</div><h1>${esc(p.name)}</h1><div class="sku">${p.sku} · ${p.kt}K gold · ${p.w.toFixed(1)} g</div>
+ <div class="bigp">${rs(pr.tot*s.q)}</div><div class="note">${s.q>1?s.q+' × '+rs(pr.tot)+' · ':''}Before tax and delivery</div>
+ <table class="brk"><tr><td>Gold value (${p.w.toFixed(1)} g × ${rs(perg(r,p.kt))} per gram, ${p.kt}K)</td><td>${rs(pr.gv)}</td></tr><tr><td>Making charge (${rs(p.mk)} per gram)</td><td>${rs(pr.m)}</td></tr>${pr.st?`<tr><td>Stones (assumed value)</td><td>${rs(pr.st)}</td></tr>`:''}${Object.keys(s.add).filter(k=>s.add[k]).map(k=>`<tr><td>${ADD[k].n}</td><td>${rs(ADD[k].p)}</td></tr>`).join('')}<tr class="t"><td>Total</td><td>${rs(pr.tot)}</td></tr></table>
+ <div class="note">${esc(rateLine(r))}. Indicative until confirmed at order.</div>
+ <div class="avail ${p.av}"><i></i>${p.avt}</div>
+ <p style="color:var(--ink2)">${esc(p.desc)}</p>
+ ${p.sizes?`<div class="field"><span class="lbl">${p.cat==='bangles'?'Bangle size':'Ring size'}</span><div class="sizes" id="psz">${p.sizes.map(z=>`<button type="button" data-z="${z}" aria-pressed="${s.opt.size===z}">${z}</button>`).join('')}</div></div>`:''}
+ ${p.len?`<div class="field"><span class="lbl">Length</span><div class="sizes" id="plen">${p.len.map(z=>`<button type="button" data-l="${z}" aria-pressed="${s.opt.len===z}">${z}</button>`).join('')}</div></div>`:''}
+ ${p.letter?`<div class="field"><label class="lbl" for="plet">Initial</label><select class="inp" id="plet">${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l=>`<option ${s.opt.letter===l?'selected':''}>${l}</option>`).join('')}</select></div>`:''}
+ ${p.nameTxt?`<div class="field"><label class="lbl" for="pname">Name (up to 8 letters)</label><input class="inp" id="pname" maxlength="8" value="${esc(s.opt.text)}" placeholder="e.g. ZARA" style="text-transform:uppercase;letter-spacing:.2em"><div class="note">Weight and price are for 5 letters; we confirm both for your name.</div></div>`:''}
+ <div class="field" style="margin-bottom:0">${Object.entries(ADD).filter(([k])=>k!=='eng'||p.eng).map(([k,o])=>`<label class="opt"><input type="checkbox" data-ad="${k}" ${s.add[k]?'checked':''}><span>${o.n}</span><b>+${rs(o.p)}</b></label>`).join('')}</div>
+ ${p.eng&&s.add.eng?`<div class="field"><label class="lbl" for="peng">Engraving text</label><input class="inp" id="peng" maxlength="14" value="${esc(s.opt.eng)}" placeholder="A name or date"></div>`:''}
+ <div class="buy"><div class="qty"><button type="button" id="qmi" aria-label="Less">−</button><span id="qn">${s.q}</span><button type="button" id="qpl" aria-label="More">+</button></div><button class="btn" id="padd">Add to bag</button></div>
+ <a class="btn ghost block" style="margin-top:10px" target="_blank" rel="noopener" href="${waLink(`Hi Khazana, I'd like to ask about ${p.name} (${p.sku}), ${p.kt}K ${p.w} g, shown at ${rs(pr.tot)} on ${fmtS(r.date)}.`)}">Enquire on WhatsApp</a>
+ <div class="datebox"><div class="lbl">Price on another date</div><div class="row"><label class="sr" for="pcd">Date</label><input class="inp" type="date" id="pcd" value="${cmpD}" min="${FIRST}" max="${today()}"><button class="btn ghost" type="button" id="pcdgo" style="min-height:46px">Check</button></div><div class="res" id="pcdres"></div></div>
+ <div class="acc"><details open><summary>Details</summary><p>${esc(p.det)}. Comes with a hallmark or purity certificate.</p></details><details><summary>How this price is made</summary><p>Gold value follows the daily gold.pk 24K rate, scaled for ${p.kt}K (× ${p.kt} ÷ 24), times the weight. The making charge is ${rs(p.mk)} per gram${p.st?'. Stone value is a fixed amount for the stones in this piece':''}. Weights, making charges and stone values are our listed assumptions; we confirm them at order.</p></details><details><summary>Delivery and returns</summary><p>Insured delivery across Karachi, or collect in store. ${esc(p.avt)}. Ready-stock pieces can be exchanged within 7 days in unworn condition. Personalised pieces cannot be exchanged.</p></details></div>`;
+ pcdCalc();
+ $('#sbn').textContent=p.name;$('#sbp').textContent=rs(pr.tot*s.q);
+ $('#related').innerHTML=P.filter(x=>x.sku!==p.sku).sort((a,b)=>(b.cat===p.cat)-(a.cat===p.cat)).slice(0,4).map(card).join('');}
+function pcdCalc(){const p=bySku(CUR);if(!p||!$('#pcd'))return;const s=pState(p),d=$('#pcd').value;if(!d)return;s.cmp=d;
+ const r0=nowRate(),r1=rateOn(d),a=price(p,r0,{add:s.add}).tot,b=price(p,r1,{add:s.add}).tot,diff=a-b;
+ $('#pcdres').innerHTML=`On ${fmtD(d)} this piece was <b>${rs(b)}</b> (24K ${rs(r1.t)}/tola${r1.exact?'':', rate of '+fmtS(r1.date)}). Today it is ${diff===0?'the same':`<b class="${diff>0?'up':'dn'}">${rs(Math.abs(diff))} ${diff>0?'more':'less'}</b>`}.`}
+$('#pinfo').addEventListener('click',e=>{const p=bySku(CUR),s=pState(p);
+ const z=e.target.closest('[data-z]');if(z){s.opt.size=z.dataset.z;renderProduct();return}
+ const l=e.target.closest('[data-l]');if(l){s.opt.len=l.dataset.l;renderProduct();return}
+ if(e.target.id==='qmi'){s.q=Math.max(1,s.q-1);renderProduct();return}if(e.target.id==='qpl'){s.q=Math.min(5,s.q+1);renderProduct();return}
+ if(e.target.id==='pcdgo'){pcdCalc();return}
+ if(e.target.id==='padd')tryAdd()});
+function tryAdd(){const p=bySku(CUR),s=pState(p);
+ if(p.sizes&&!s.opt.size){toast('Please choose a size');$('#psz')&&$('#psz').scrollIntoView({block:'center'});return}
+ if(p.nameTxt&&!/^[A-Za-z]{2,8}$/.test(s.opt.text.trim())){toast('Enter a name of 2 to 8 letters');$('#pname').focus();return}
+ if(s.add.eng&&!s.opt.eng.trim()){toast('Add your engraving text');$('#peng').focus();return}
+ addBag({sku:p.sku,opt:{...s.opt,text:s.opt.text.trim().toUpperCase()},add:{...s.add}},s.q)}
+$('#sbadd').addEventListener('click',tryAdd);
+$('#pinfo').addEventListener('change',e=>{const p=bySku(CUR),s=pState(p);const a=e.target.closest('[data-ad]');if(a){s.add[a.dataset.ad]=a.checked;renderProduct();return}
+ if(e.target.id==='plet'){s.opt.letter=e.target.value}if(e.target.id==='pcd')pcdCalc()});
+$('#pinfo').addEventListener('input',e=>{const p=bySku(CUR),s=pState(p);if(e.target.id==='pname')s.opt.text=e.target.value.replace(/[^A-Za-z]/g,'');if(e.target.id==='peng')s.opt.eng=e.target.value});
+$('#thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const p=bySku(CUR);pState(p).img=+b.dataset.i;$('#pimg').src=img(p.img[+b.dataset.i]);$$('#thumbs button').forEach(x=>x.setAttribute('aria-current',x===b))});
+const mi=$('#mainimg');mi.addEventListener('click',()=>mi.classList.toggle('z'));
+mi.addEventListener('mousemove',e=>{const b=mi.getBoundingClientRect();$('#pimg').style.transformOrigin=`${(e.clientX-b.left)/b.width*100}% ${(e.clientY-b.top)/b.height*100}%`});
+mi.addEventListener('mouseleave',()=>mi.classList.remove('z'));
+
+/* ================= calculator ================= */
+function setDateBounds(){const t=today();['qd','cd','cd2','td'].forEach(id=>{const el=$('#'+id);el.min=FIRST;el.max=t;if(!el.value)el.value=id==='cd2'?(addDays(t,-30)<FIRST?FIRST:addDays(t,-30)):t;if(el.value>t)el.value=t;if(el.value<FIRST)el.value=FIRST})}
+function clampD(v){const t=today();return !v?t:v<FIRST?FIRST:v>t?t:v}
+function qcalc(){const d=clampD($('#qd').value),r=rateOn(d),k=+$('#qk').value,w=Math.max(0,+$('#qw').value||0),m=Math.max(0,+$('#qm').value||0);const gv=w*perg(r,k);
+ $('#qout').textContent=rs(gv+w*m);$('#qsub').textContent=`Gold ${rs(gv)} + making ${rs(w*m)} · 24K ${rs(r.t)}/tola, ${fmtS(r.date)}`}
+$('#qform').addEventListener('input',qcalc);
+const C={kt:22,u:'g',mu:'g'};
+function seg(id,key,cb){$('#'+id).addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;C[key]=b.dataset.v;$$('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb&&cb();ccalc()})}
+seg('ck','kt');seg('cu','u',()=>{$('#wg').hidden=C.u!=='g';$('#wt').hidden=C.u!=='t';$('#wm').hidden=C.u!=='tmr'});seg('cmu','mu',()=>{$('#cm').value=C.mu==='p'?8:1200});
+function grams(){if(C.u==='g')return Math.max(0,+$('#cw').value||0);if(C.u==='t')return Math.max(0,+$('#ct').value||0)*TOLA;
+ return Math.max(0,(+$('#ct1').value||0)+(+$('#ct2').value||0)/12+(+$('#ct3').value||0)/96)*TOLA}
+function calcAt(d){const r=rateOn(d),w=grams(),kt=+C.kt,gv=w*perg(r,kt),mv=+$('#cm').value||0,m=C.mu==='p'?gv*mv/100:w*mv,st=+$('#cs').value||0,x=+$('#cx').value||0;return{r,w,kt,gv,m,st,x,tot:gv+m+st+x,mv}}
+function ccalc(){const d=clampD($('#cd').value),a=calcAt(d);
+ $('#wconv').textContent=`${a.w.toFixed(3)} g = ${(a.w/TOLA).toFixed(3)} tola`;
+ $('#rdate').textContent='Price on '+fmtD(d);$('#ctot').textContent=rs(a.tot);
+ $('#crate').innerHTML=`${esc(a.r.src)} 24K ${rs(a.r.t)}/tola${a.r.exact?'':` · no new rate on this day, using ${fmtS(a.r.date)}`}${a.r.d?' †':''}`;
+ $('#cbrk').innerHTML=`<tr><td>Gold value (${a.w.toFixed(2)} g × ${rs(perg(a.r,a.kt))}/g, ${a.kt}K)</td><td>${rs(a.gv)}</td></tr><tr><td>Making (${C.mu==='p'?a.mv+'% of gold':rs(a.mv)+'/g'})</td><td>${rs(a.m)}</td></tr>${a.st?`<tr><td>Stones</td><td>${rs(a.st)}</td></tr>`:''}${a.x?`<tr><td>Add-ons</td><td>${rs(a.x)}</td></tr>`:''}<tr class="t"><td>Total</td><td>${rs(a.tot)}</td></tr>`;
+ const on=$('#cc').checked;$('#cd2w').hidden=!on;$('#cmp').hidden=!on;
+ let msg=`Hi Khazana, I priced a ${a.kt}K piece of ${a.w.toFixed(2)} g on your calculator: ${rs(a.tot)} at the rate of ${fmtS(a.r.date)}.`;
+ if(on){const d2=clampD($('#cd2').value),b=calcAt(d2),df=a.tot-b.tot,pc=b.tot?df/b.tot*100:0;
+  $('#cmp').innerHTML=`<div class="eyebrow" style="color:#b5ac9d">Compared with ${fmtD(d2)}</div><div style="font-family:var(--serif);font-size:30px;color:#fff">${rs(b.tot)}</div><div class="note">24K ${rs(b.r.t)}/tola${b.r.exact?'':', rate of '+fmtS(b.r.date)}</div><div class="diff ${df>0?'up':df<0?'dn':''}" style="margin-top:8px">${df===0?'No difference':(df>0?'▲ ':'▼ ')+rs(Math.abs(df))+' ('+(df>0?'+':'')+pc.toFixed(1)+'%) on '+fmtS(d)}</div>`;
+  msg+=` On ${fmtS(d2)} it would have been ${rs(b.tot)}.`}
+ $('#cwa').href=waLink(msg);
+ markChart(d)}
+$('#cform').addEventListener('input',e=>{if(e.target.id!=='cp')ccalc()});
+$('#cform').addEventListener('change',ccalc);
+$('#cp').innerHTML+=P.map(p=>`<option value="${p.sku}">${esc(p.name)} (${p.kt}K, ${p.w} g)</option>`).join('');
+$('#cp').addEventListener('change',e=>{const p=bySku(e.target.value);if(!p)return;C.kt=p.kt;C.u='g';C.mu='g';$('#cw').value=p.w;$('#cm').value=p.mk;$('#cs').value=p.st;$('#cx').value=0;
+ $$('#ck button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===p.kt));$$('#cu button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='g'));$$('#cmu button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==='g'));
+ $('#wg').hidden=false;$('#wt').hidden=true;$('#wm').hidden=true;ccalc()});
+function quick(id,target){const t=today();const opts=[['Today',t],['1 week ago',addDays(t,-7)],['1 month ago',addDays(t,-30)],['Blueprint date (16 Oct)','2026-10-16'],['Earliest',FIRST]];
+ $('#'+id).innerHTML=opts.map(([n,d])=>`<button type="button" data-d="${clampD(d)}">${n}</button>`).join('');
+ $('#'+id).onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;$('#'+target).value=b.dataset.d;ccalc()}}
+$('#ccopy').addEventListener('click',()=>{const rows=[...$$('#cbrk tr')].map(tr=>[...tr.cells].map(c=>c.textContent).join(': ')).join('\n');
+ const t=`${$('#rdate').textContent}\n${rows}\n${$('#crate').textContent}`;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Breakdown copied'),()=>toast('Copy not allowed here'))});
+
+/* chart */
+let RANGE=31,PTS=[];
+$('#range').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;RANGE=+b.dataset.r;$$('#range button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawChart()});
+function daily(){const t=today(),out=[];let d=FIRST;while(d<=t){out.push({d,r:rateOn(d)});d=addDays(d,1)}return out}
+function drawChart(){const svg=$('#svg'),W=svg.clientWidth||900,H=240,pl=8,pr=70,pt=14,pb=26;let D=daily();if(RANGE<999)D=D.slice(-RANGE);
+ const vs=D.map(x=>x.r.t),mn=Math.min(...vs),mx=Math.max(...vs),pad=(mx-mn)*.12||5000,lo=mn-pad,hi=mx+pad;
+ const X=i=>pl+(W-pl-pr)*(D.length<2?.5:i/(D.length-1)),Y=v=>pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));
+ PTS=D.map((x,i)=>({...x,x:X(i),y:Y(x.r.t)}));
+ const path=PTS.map((p,i)=>(i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' ');
+ const ticks=[0,.5,1].map(f=>lo+(hi-lo)*(1-f));const step=Math.max(1,Math.ceil(D.length/Math.max(3,Math.floor((W-pr)/80))));
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=`<defs><linearGradient id="gg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a8834a" stop-opacity=".28"/><stop offset="1" stop-color="#a8834a" stop-opacity="0"/></linearGradient></defs>`+
+ ticks.map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#eee8de"/><text x="${W-pr+8}" y="${Y(v)+4}" font-size="11" fill="#8a857d">${Math.round(v/1000)}k</text>`).join('')+
+ PTS.filter((p,i)=>i%step===0).map((p,i)=>`<text x="${p.x}" text-anchor="${i?'middle':'start'}" y="${H-6}" font-size="11" fill="#8a857d">${new Date(p.d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</text>`).join('')+
+ `<path d="${path} L${PTS.at(-1).x} ${H-pb} L${PTS[0].x} ${H-pb}Z" fill="url(#gg)"/><path d="${path}" fill="none" stroke="#a8834a" stroke-width="2" stroke-linejoin="round"/>`+
+ `<line id="mk" y1="${pt}" y2="${H-pb}" stroke="#161514" stroke-dasharray="3 3" visibility="hidden"/><circle id="mkc" r="5" fill="#161514" stroke="#fff" stroke-width="2" visibility="hidden"/>`+
+ `<circle cx="${PTS.at(-1).x}" cy="${PTS.at(-1).y}" r="4" fill="#a8834a"/>`;
+ markChart($('#cd').value)}
+function near(ev){const svg=$('#svg'),b=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal,x=(ev.clientX-b.left)*vb.width/b.width;let best=PTS[0];for(const p of PTS)if(Math.abs(p.x-x)<Math.abs(best.x-x))best=p;return{p:best,b,vb}}
+$('#svg').addEventListener('pointermove',e=>{if(!PTS.length)return;const {p,b,vb}=near(e),t=$('#tip');t.style.display='block';const sv=$('#svg');t.style.left=(sv.offsetLeft+p.x*b.width/vb.width)+'px';t.style.top=(sv.offsetTop+p.y*b.height/vb.height)+'px';
+ t.textContent=`${fmtS(p.d)}: ${rs(p.r.t)}${p.r.exact?'':' (rate of '+fmtS(p.r.date)+')'}`;showMk(p)});
+$('#svg').addEventListener('pointerleave',()=>{$('#tip').style.display='none';markChart($('#cd').value)});
+$('#svg').addEventListener('click',e=>{if(!PTS.length)return;const {p}=near(e);$('#cd').value=p.d;ccalc();toast('Calculator set to '+fmtS(p.d))});
+function showMk(p){const m=$('#mk'),c=$('#mkc');if(!m)return;m.setAttribute('x1',p.x);m.setAttribute('x2',p.x);m.setAttribute('visibility','visible');c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('visibility','visible')}
+function markChart(d){const p=PTS.find(x=>x.d===d);if(p)showMk(p);else{$('#mk')&&$('#mk').setAttribute('visibility','hidden');$('#mkc')&&$('#mkc').setAttribute('visibility','hidden')}}
+addEventListener('resize',()=>{clearTimeout(drawChart.t);drawChart.t=setTimeout(()=>{if(view==='rate')drawChart()},150)});
+
+/* history */
+let HALL=false;
+function renderHist(){const L=[...LIST].reverse(),show=HALL?L:L.slice(0,12);
+ $('#hist').innerHTML=show.map(r=>{const p0=prevOf(r),p=p0&&p0.src===r.src?p0:null,d=p?r.t-p.t:0;return `<tr data-d="${r.date}" tabindex="0"><td>${new Date(r.date+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}${r.d?' †':''}${r.src!=='APGJSA'?' <span class="note">('+esc(r.src)+')</span>':''}</td><td>${rs(r.t)}</td><td>${rs(g24(r))}</td><td>${rs(perg(r,22))}</td><td class="${d>0?'up':d<0?'dn':''}">${p?(d>0?'+':d<0?'−':'')+(d?Math.abs(d).toLocaleString('en-PK'):'0'):'–'}</td></tr>`}).join('');
+ $('#histmore').textContent=HALL?'Show recent dates':`Show all ${L.length} dates`}
+$('#histmore').addEventListener('click',()=>{HALL=!HALL;renderHist()});
+const pickRow=e=>{const tr=e.target.closest('[data-d]');if(!tr)return;$('#cd').value=tr.dataset.d;ccalc();$('#calc').scrollIntoView({behavior:'smooth'})};
+$('#hist').addEventListener('click',pickRow);$('#hist').addEventListener('keydown',e=>{if(e.key==='Enter')pickRow(e)});
+
+/* team rate (shared store if available, otherwise this device) */
+let DB=null;
+(async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use('db');if(!db)return;DB=db;
+ $('#teamnote').textContent='Enter the gold.pk 24K rate per tola for a date. It is saved for everyone and every price on the site updates at once.';
+ db.collection('rates').onSnapshot(s=>{const m={};(s.docs||[]).forEach(d=>{const v=d.data()||{};const id=d.id;if(/^\d{4}-\d{2}-\d{2}$/.test(id)&&+v.tola>=100000&&+v.tola<=2000000)m[id]=+v.tola});SHARED=m;renderRates()},()=>{})}catch(e){}})();
+$('#teamform').addEventListener('submit',async e=>{e.preventDefault();const d=$('#td').value,v=Math.round(+$('#tv').value);
+ if(!d||d<FIRST||d>today()){toast('Choose a date from 5 Oct 2026 to today');return}if(!(v>=100000&&v<=2000000)){toast('Enter a rate between Rs 100,000 and Rs 2,000,000 per tola');return}
+ if(DB){try{await DB.doc('rates/'+d).set({tola:v,at:new Date().toISOString()});toast('Rate published for everyone');$('#tv').value='';return}catch(err){toast('Could not save for everyone; saved on this device')}}
+ TEAM[d]=v;store.set('kz2-team',TEAM);renderRates();$('#tv').value='';toast('Rate saved on this device. All prices updated')});
+$('#treset').addEventListener('click',()=>{TEAM={};store.set('kz2-team',TEAM);renderRates();toast('Back to the published rates')});
+
+/* ================= bag ================= */
+let BAG=store.get('kz2-bag',[]).filter(i=>bySku(i.sku));
+const keyOf=i=>i.sku+JSON.stringify(i.opt)+JSON.stringify(i.add);
+function linePrice(i){const p=bySku(i.sku);return price(p,nowRate(),{add:i.add}).tot}
+function addBag(item,q){const k=keyOf(item),ex=BAG.find(i=>keyOf(i)===k);if(ex)ex.q=Math.min(9,ex.q+q);else BAG.push({...item,q});store.set('kz2-bag',BAG);counts();renderBag();openBag()}
+function counts(){const n=BAG.reduce((a,i)=>a+i.q,0);$('#bn').textContent=n||'';$('#wn').textContent=WL.length||''}
+function lineDesc(i){const p=bySku(i.sku);return [`${p.kt}K · ${p.w.toFixed(1)} g`,...optDesc(p,{opt:i.opt,add:i.add}),...Object.keys(i.add).filter(k=>i.add[k]&&k!=='eng').map(k=>ADD[k].n)].join(' · ')}
+function renderBag(){const r=nowRate();
+ $('#bagitems').innerHTML=BAG.length?BAG.map((i,x)=>{const p=bySku(i.sku);return `<div class="li"><img src="${img(p.img[0])}" alt=""><div><h4>${esc(p.name)}</h4><div class="d">${esc(lineDesc(i))}</div><div class="d">${p.avt}</div><div class="q"><button data-bq="${x}" data-dq="-1" aria-label="Less">−</button><span>${i.q}</span><button data-bq="${x}" data-dq="1" aria-label="More">+</button></div></div><div style="text-align:right"><div>${rs(linePrice(i)*i.q)}</div><button class="rm" data-rm="${x}">Remove</button></div></div>`}).join(''):`<div class="empty"><p>Your bag is empty.</p><a class="btn" href="#shop" data-close>Shop jewellery</a></div>`;
+ const sub=BAG.reduce((a,i)=>a+linePrice(i)*i.q,0);
+ $('#bagfoot').innerHTML=BAG.length?`<div class="row"><span>Subtotal</span><span class="tot">${rs(sub)}</span></div><p class="note" style="margin:0 0 14px">At the ${r.src} rate of ${fmtS(r.date)} (24K ${rs(r.t)}/tola). Tax and delivery are confirmed with your price.</p><a class="btn block" href="#checkout" data-close>Reserve · no payment now</a>`:'';}
+$('#bag').addEventListener('click',e=>{const q=e.target.closest('[data-bq]');if(q){const i=BAG[+q.dataset.bq];i.q+=+q.dataset.dq;if(i.q<1)BAG.splice(+q.dataset.bq,1);if(i.q>9)i.q=9;store.set('kz2-bag',BAG);counts();renderBag();return}
+ const rm=e.target.closest('[data-rm]');if(rm){BAG.splice(+rm.dataset.rm,1);store.set('kz2-bag',BAG);counts();renderBag();return}
+ if(e.target.closest('[data-close]'))closeBag()});
+let lastFocus=null;
+function openBag(){lastFocus=document.activeElement;$('#bag').classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>$('#bag [data-close].ib').focus(),50)}
+function closeBag(){$('#bag').classList.remove('open');document.body.style.overflow='';lastFocus&&lastFocus.focus&&lastFocus.focus()}
+$('#bagbtn').addEventListener('click',()=>{renderBag();openBag()});
+
+/* ================= checkout ================= */
+function renderCheckout(){const r=nowRate();if(!BAG.length){$('#cosum').innerHTML=`<p>Your bag is empty.</p><a class="btn" href="#shop">Shop jewellery</a>`;return}
+ const sub=BAG.reduce((a,i)=>a+linePrice(i)*i.q,0);
+ $('#cosum').innerHTML=BAG.map(i=>{const p=bySku(i.sku);return `<div class="li" style="grid-template-columns:64px 1fr auto"><img src="${img(p.img[0])}" alt="" style="width:64px"><div><h4 style="font-size:17px">${esc(p.name)}${i.q>1?' × '+i.q:''}</h4><div class="d">${esc(lineDesc(i))}</div></div><div>${rs(linePrice(i)*i.q)}</div></div>`}).join('')+
+ `<table class="brk"><tr><td>Subtotal</td><td>${rs(sub)}</td></tr><tr><td>Delivery</td><td>Confirmed with price</td></tr><tr class="t"><td>Estimated total</td><td>${rs(sub)}</td></tr></table><p class="note">${esc(rateLine(r))}. Price held for 24 hours once we confirm.</p>`}
+$$('input[name=odel]').forEach(x=>x.addEventListener('change',()=>{$('#oaddrw').hidden=$('input[name=odel]:checked').value!=='delivery'}));
+$('#coform').addEventListener('submit',e=>{e.preventDefault();if(!BAG.length){toast('Your bag is empty');return}
+ const name=$('#oname').value.trim(),ph=$('#ophone').value.replace(/[\s-]/g,''),del=$('input[name=odel]:checked').value,addr=$('#oaddr').value.trim();
+ const ok={oname:name.length>1,ophone:/^(\+92|0092|0)?3\d{9}$/.test(ph),oaddr:del!=='delivery'||addr.length>5};let first=null;
+ for(const k in ok){$('#'+k).closest('.field').classList.toggle('bad',!ok[k]);if(!ok[k]&&!first)first=k}
+ if(first){$('#'+first).focus();return}
+ const r=nowRate(),id='KZ-'+Math.floor(10000+Math.random()*89999);
+ const items=BAG.map(i=>({name:bySku(i.sku).name,sku:i.sku,desc:lineDesc(i),q:i.q,each:linePrice(i)}));
+ const res={id,at:Date.now(),name,phone:ph,del,addr,pay:$('input[name=opay]:checked').value,note:$('#onote').value.trim(),items,total:items.reduce((a,i)=>a+i.each*i.q,0),rate:{t:r.t,date:r.date,src:r.src}};
+ const all=store.get('kz2-res',{});all[id]=res;store.set('kz2-res',all);BAG=[];store.set('kz2-bag',BAG);counts();renderBag();location.hash='done/'+id});
+function resMsg(o){return `Hi Khazana, I've reserved ${o.id}:\n`+o.items.map(i=>`• ${i.name} (${i.sku})${i.q>1?' × '+i.q:''}: ${i.desc}, ${rs(i.each*i.q)}`).join('\n')+`\nEstimated total ${rs(o.total)} at the ${o.rate.src} rate of ${fmtS(o.rate.date)}.\n${o.del==='delivery'?'Deliver to: '+o.addr:'I will collect in store'}. Payment: ${o.pay}.${o.note?'\nNote: '+o.note:''}\nName: ${o.name}, ${o.phone}`}
+function renderDone(id){const o=store.get('kz2-res',{})[id];if(!o){$('#donebox').innerHTML='<h2>Reservation not found</h2><p><a class="link" href="#track">Track a reservation</a></p>';return}
+ $('#donebox').innerHTML=`<div class="eyebrow">Reservation received</div><h2 style="font-size:44px;margin:10px 0">Thank you, ${esc(o.name.split(' ')[0])}</h2><p>Your reservation number is <b>${o.id}</b>. Send it to us on WhatsApp and we'll confirm the final price and stock.</p>
+ <table class="brk" style="text-align:left">${o.items.map(i=>`<tr><td>${esc(i.name)}${i.q>1?' × '+i.q:''}<br><span class="note">${esc(i.desc)}</span></td><td>${rs(i.each*i.q)}</td></tr>`).join('')}<tr class="t"><td>Estimated total</td><td>${rs(o.total)}</td></tr></table>
+ <p class="note">Priced at the ${esc(o.rate.src)} rate of ${fmtS(o.rate.date)} (24K ${rs(o.rate.t)}/tola).</p>
+ <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px"><a class="btn" target="_blank" rel="noopener" href="${waLink(resMsg(o))}">Send on WhatsApp</a><a class="btn ghost" href="#track/${o.id}">Track reservation</a></div>`}
+
+/* ================= track ================= */
+const STEPS=['Received','Price confirmed','Crafting or packing','Ready','Delivered'];
+function renderTrack(id){if(id)$('#trid').value=id;const v=$('#trid').value.trim().toUpperCase();if(!v){$('#trout').innerHTML='';return}
+ const o=store.get('kz2-res',{})[v];if(!o){$('#trout').innerHTML=`<div class="box center"><p>We couldn't find ${esc(v)} on this device. Reservations made on another phone or computer show there. You can also ask us on WhatsApp.</p></div>`;return}
+ const mins=(Date.now()-o.at)/60000,st=mins<10?0:mins<60*24?1:2;
+ $('#trout').innerHTML=`<div class="box"><div class="eyebrow">${o.id} · ${new Date(o.at).toLocaleString('en-GB',{timeZone:TZ,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div><h2 style="font-size:32px;margin-top:6px">${STEPS[st]}</h2><div class="steps">${STEPS.map((s,i)=>`<div class="${i<=st?'on':''}">${s}</div>`).join('')}</div>
+ <p class="note">${st===0?'We have your reservation and will message you on WhatsApp to confirm the price.':st===1?'Your price is confirmed and held for 24 hours.':'Your piece is being made or packed. We message you when it is ready.'}</p>${o.items.map(i=>`<div>${esc(i.name)}${i.q>1?' × '+i.q:''} · ${rs(i.each*i.q)}</div>`).join('')}<p><a class="link" target="_blank" rel="noopener" href="${waLink('Hi Khazana, can I get an update on '+o.id+'?')}">Ask for an update</a></p></div>`}
+$('#trform').addEventListener('submit',()=>renderTrack());
+
+/* ================= gifts, wishlist, search ================= */
+function renderGifts(){const b=+$('#gb').value,r=nowRate(),occ=$('#gocc').value;$('#gbo').textContent=rs(b);
+ const pref={wedding:['bangles','necklaces','rings','earrings','pendants'],eid:['earrings','pendants','necklaces','rings','bangles'],birthday:['pendants','earrings','rings','necklaces','bangles'],anniv:['rings','earrings','necklaces','pendants','bangles']}[occ];
+ const L=P.map(p=>({p,t:price(p,r,{add:{gift:1}}).tot})).filter(x=>x.t<=b).sort((a,c)=>pref.indexOf(a.p.cat)-pref.indexOf(c.p.cat)||c.t-a.t).map(x=>x.p);
+ $('#ggrid').innerHTML=L.length?L.map(card).join(''):`<div class="empty" style="grid-column:1/-1"><p>No pieces fit this budget at today's rate. Our lightest piece is ${rs(Math.min(...P.map(p=>price(p,r,{add:{gift:1}}).tot)))} with gift packaging.</p></div>`}
+$('#gform').addEventListener('input',renderGifts);
+function renderWish(){const L=P.filter(p=>WL.includes(p.sku));$('#wgrid').innerHTML=L.length?L.map(card).join(''):`<div class="empty" style="grid-column:1/-1"><p>Nothing saved yet. Tap the heart on any piece to save it here.</p><a class="btn" href="#shop">Shop jewellery</a></div>`}
+function openSearch(){$('#search').classList.add('open');document.body.style.overflow='hidden';$('#sq').value='';doSearch();setTimeout(()=>$('#sq').focus(),30)}
+function closeSearch(){$('#search').classList.remove('open');document.body.style.overflow=''}
+function doSearch(){const q=$('#sq').value.trim().toLowerCase();const L=q?P.filter(p=>(p.name+' '+p.sku+' '+p.cat+' '+p.kt+'k '+p.desc).toLowerCase().includes(q)):P.filter(p=>p.best);$('#sres').innerHTML=L.length?L.map(card).join(''):`<p class="note" style="grid-column:1/-1">No pieces match "${esc(q)}".</p>`}
+$('#searchbtn').addEventListener('click',openSearch);$('#sq').addEventListener('input',doSearch);
+$('#search').addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target.closest('a[href^="#p/"]'))closeSearch()});
+$('#burger').addEventListener('click',()=>$('#dnav').classList.add('open'));
+$('#dnav').addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target.closest('a'))$('#dnav').classList.remove('open')});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeBag();closeSearch();$('#dnav').classList.remove('open')}});
+function alLink(){const k=$('#alk').value,v=$('#alv').value||$('#alv').placeholder.replace(/\D/g,'');$('#alwa').href=waLink(`Hi Khazana, please send me a WhatsApp alert when ${k}K gold drops below Rs ${(+v).toLocaleString('en-PK')} per gram.`)}
+$('#alform').addEventListener('input',alLink);
+
+/* help */
+const FAQ=[['How is a price worked out?','Price = weight × purity-adjusted gold rate + making charge + stones. We use the gold.pk 24K rate for the day and scale it for 22K, 21K or 18K. The product page shows each line.','how'],
+ ['Why can the price change before I pay?','Gold value follows the daily rate. We confirm your final price on WhatsApp and hold it for 24 hours.','how'],
+ ['Can I check a price on a past date?','Yes. The calculator and every product page let you pick any date from 5 Oct 2026 to today and use that day\'s published rate.','how'],
+ ['Delivery','Insured delivery anywhere in Karachi, 1 to 3 days after your piece is ready. Express delivery is Rs 800. You can also collect in store.','delivery'],
+ ['Returns and exchange','Ready-stock pieces can be exchanged within 7 days if unworn and with the certificate. Personalised and made-to-order pieces cannot be exchanged.','delivery'],
+ ['Purity proof','Every piece comes with a hallmark or purity certificate. Stone type is confirmed at order.','how'],
+ ['Privacy','This prototype keeps your bag, wishlist and reservations only in this browser. We use your name and number only to confirm your order.','privacy'],
+ ['Terms','Prices are indicative and based on the dated rate shown. Stone values, weights and making charges are listed assumptions confirmed at order. This is a student prototype: no payments are taken.','terms']];
+function renderHelp(sub){$('#faq').innerHTML=FAQ.map(([q,a,t])=>`<details ${sub&&t===sub?'open':''}><summary>${q}</summary><p>${a}</p></details>`).join('')+`<p style="margin-top:26px"><a class="btn" target="_blank" rel="noopener" href="${waLink('Hi Khazana, I need help with')}">Ask us on WhatsApp</a></p>`}
+
+/* ================= router ================= */
+let view='home';
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+function route(){const h=decodeURIComponent(location.hash.slice(1))||'home';const [v,a,b,c]=h.split('/');
+ const map={home:'home',shop:'shop',p:'product',rate:'rate',gifts:'gifts',wishlist:'wishlist',checkout:'checkout',done:'done',track:'track',about:'about',help:'help'};
+ if(h==='main')return;
+ view=map[v]||'home';document.body.dataset.v=view;$$('[data-view]').forEach(el=>el.hidden=el.dataset.view!==view);
+ $$('nav.main a').forEach(x=>x.toggleAttribute('aria-current',x.getAttribute('href')==='#'+v));
+ if(view!=='product')document.title='Minimalistic Khazana Jewelers'+(view==='home'?'':' · '+({shop:'Shop',rate:'Gold Rate & Calculator',gifts:'Gift finder',wishlist:'Wishlist',checkout:'Reserve',done:'Reservation',track:'Track',about:'About',help:'Help'}[view]||''));
+ if(view==='shop'){SH={cat:CATS.some(c=>c.id===a)?a:'all',kt:+b||0,av:c||''};renderShop()}
+ if(view==='product'){CUR=a;renderProduct()}
+ if(view==='rate'){quick('cdq','cd');quick('cd2q','cd2');drawChart();ccalc()}
+ if(view==='gifts')renderGifts();if(view==='wishlist')renderWish();if(view==='checkout')renderCheckout();if(view==='done')renderDone(a);if(view==='track')renderTrack(a);if(view==='help')renderHelp(a);
+ $('#mega').classList.remove('open');if(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('.mega'))document.activeElement.blur();
+ scrollTo({top:0,behavior:'instant'})}
+addEventListener('hashchange',route);
+renderRates();counts();alLink();route();
+})();
+</script>
+</body>
+</html>
