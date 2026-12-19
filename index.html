@@ -520,17 +520,17 @@ footer.site .cp{border-top:1px solid #3a3631;margin-top:44px;padding-top:22px;fo
 <div data-view="checkout" hidden><div class="wrap">
  <div class="crumb" style="margin-top:24px"><a href="#home">Home</a> / Reserve</div>
  <h1 style="font-size:clamp(36px,4vw,50px)">Reserve your pieces</h1>
- <p class="note">No payment now. We confirm the final price and stock on WhatsApp, then hold the price for 24 hours.</p>
+ <p class="note">Pay online by card, JazzCash, Easypaisa or Raast, or by bank transfer or cash on delivery. We first confirm the final price and stock on WhatsApp, then hold the price for 24 hours.</p>
  <div class="co">
   <form id="coform" novalidate>
    <div class="field"><label class="lbl" for="oname">Full name</label><input class="inp" id="oname" autocomplete="name" required><div class="err">Please enter your name.</div></div>
    <div class="field"><label class="lbl" for="ophone">Mobile number</label><input class="inp" id="ophone" type="tel" inputmode="tel" placeholder="03XX XXXXXXX" autocomplete="tel" required><div class="err">Enter a Pakistani mobile number, like 0300 1234567.</div></div>
    <div class="field"><span class="lbl">Delivery</span><div class="radio"><label><input type="radio" name="odel" value="delivery" checked><span><b>Insured delivery</b><br><span class="note">Anywhere in Karachi, 1 to 3 days after ready</span></span></label><label><input type="radio" name="odel" value="pickup"><span><b>Collect in store</b><br><span class="note">We message you when it's ready</span></span></label></div></div>
    <div class="field" id="oaddrw"><label class="lbl" for="oaddr">Address and area</label><input class="inp" id="oaddr" autocomplete="street-address" placeholder="House, street, area, e.g. DHA Phase 6"><div class="err">Please enter your delivery address.</div></div>
-   <div class="field"><span class="lbl">Payment at confirmation</span><div class="radio"><label><input type="radio" name="opay" value="Bank transfer" checked><span>Bank transfer</span></label><label><input type="radio" name="opay" value="Cash on delivery"><span>Cash on delivery</span></label><label><input type="radio" name="opay" value="Card in store"><span>Card in store</span></label></div></div>
+   <div class="field"><span class="lbl">Payment method</span><div class="radio"><label><input type="radio" name="opay" value="Debit or credit card (online)" checked><span>Debit or credit card<br><small class="note">Pay online through a secure link</small></span></label><label><input type="radio" name="opay" value="JazzCash / Easypaisa / Raast"><span>JazzCash, Easypaisa or Raast<br><small class="note">Pay online from your mobile wallet</small></span></label><label><input type="radio" name="opay" value="Bank transfer"><span>Bank transfer</span></label><label><input type="radio" name="opay" value="Cash on delivery"><span>Cash on delivery</span></label><label><input type="radio" name="opay" value="Card in store"><span>Card in store</span></label></div></div>
    <div class="field"><label class="lbl" for="onote">Note (optional)</label><input class="inp" id="onote" placeholder="Ring size, gift message, best time to call"></div>
    <button class="btn block" style="margin-top:10px">Reserve now</button>
-   <p class="note" style="margin-top:12px">This is a prototype store: no money is taken and your details stay in this browser.</p>
+   <p class="note" style="margin-top:12px">Online payment is taken after we confirm the final price and stock on WhatsApp, through a secure payment link. This is a prototype store: no money is taken here and your details stay in this browser.</p>
   </form>
   <aside class="sum"><h3 style="font-size:26px;margin-bottom:10px">Summary</h3><div id="cosum"></div></aside>
  </div>
@@ -855,7 +855,7 @@ function lineDesc(i){const p=bySku(i.sku);return [`${p.kt}K · ${p.w.toFixed(1)}
 function renderBag(){const r=nowRate();
  $('#bagitems').innerHTML=BAG.length?BAG.map((i,x)=>{const p=bySku(i.sku);return `<div class="li"><img src="${img(p.img[0])}" alt=""><div><h4>${esc(p.name)}</h4><div class="d">${esc(lineDesc(i))}</div><div class="d">${p.avt}</div><div class="q"><button data-bq="${x}" data-dq="-1" aria-label="Less">−</button><span>${i.q}</span><button data-bq="${x}" data-dq="1" aria-label="More">+</button></div></div><div style="text-align:right"><div>${rs(linePrice(i)*i.q)}</div><button class="rm" data-rm="${x}">Remove</button></div></div>`}).join(''):`<div class="empty"><p>Your bag is empty.</p><a class="btn" href="#shop" data-close>Shop jewellery</a></div>`;
  const sub=BAG.reduce((a,i)=>a+linePrice(i)*i.q,0);
- $('#bagfoot').innerHTML=BAG.length?`<div class="row"><span>Subtotal</span><span class="tot">${rs(sub)}</span></div><p class="note" style="margin:0 0 14px">At the ${r.src} rate of ${fmtS(r.date)} (24K ${rs(r.t)}/tola). Tax and delivery are confirmed with your price.</p><a class="btn block" href="#checkout" data-close>Reserve · no payment now</a>`:'';}
+ $('#bagfoot').innerHTML=BAG.length?`<div class="row"><span>Subtotal</span><span class="tot">${rs(sub)}</span></div><p class="note" style="margin:0 0 14px">At the ${r.src} rate of ${fmtS(r.date)} (24K ${rs(r.t)}/tola). Tax and delivery are confirmed with your price.</p><a class="btn block" href="#checkout" data-close>Reserve and choose payment</a>`:'';}
 $('#bag').addEventListener('click',e=>{const q=e.target.closest('[data-bq]');if(q){const i=BAG[+q.dataset.bq];i.q+=+q.dataset.dq;if(i.q<1)BAG.splice(+q.dataset.bq,1);if(i.q>9)i.q=9;store.set('kz2-bag',BAG);counts();renderBag();return}
  const rm=e.target.closest('[data-rm]');if(rm){BAG.splice(+rm.dataset.rm,1);store.set('kz2-bag',BAG);counts();renderBag();return}
  if(e.target.closest('[data-close]'))closeBag()});
