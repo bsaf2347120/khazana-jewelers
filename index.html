@@ -220,7 +220,7 @@ table.brk tr.alt td{color:var(--ink2)}
 .rate-top .k b{white-space:nowrap;font-family:var(--serif);font-size:clamp(22px,5.5vw,30px);font-weight:500;display:block;margin:4px 0}
 .rate-top .k small{color:var(--mute);font-size:12px;display:block}
 @media(max-width:860px){.rate-top{grid-template-columns:1fr 1fr}.rate-top .k{padding:16px 14px}}
-@media(max-width:600px){.hist th:nth-child(3),.hist td:nth-child(3){display:none}.hist td,.hist th{padding:10px 4px;white-space:nowrap}.hist{font-size:13px}}
+@media(max-width:600px){.hist th:nth-child(3),.hist td:nth-child(3){display:none}.hist th{letter-spacing:.06em}}@media(max-width:430px){.hist th:nth-child(4),.hist td:nth-child(4){display:none}}@media(max-width:600px){.hist td,.hist th{padding:10px 4px;white-space:nowrap}.hist{font-size:13px}}
 @media(max-width:480px){.two{grid-template-columns:1fr;gap:0}}
 .stamp{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin:14px 0 0}
 .live{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ok)}
@@ -548,7 +548,7 @@ footer.site .cp{border-top:1px solid #3a3631;margin-top:44px;padding-top:22px;fo
 <!-- ABOUT -->
 <div data-view="about" hidden>
  <div class="split" style="min-height:480px"><div class="ph"><img src="img/eternity-3.jpg" alt="Close-up of a gold ring set with a large white stone" loading="lazy"></div>
-  <div class="tx"><div class="eyebrow">About us</div><h2>Gold pricing you can understand</h2><p>Minimalistic Khazana Jewelers is a Karachi gold jewellery brand built on one idea: buyers should see how a price is made. Gold rates move every day, yet most price tags never say what share is gold and what share is making charge.</p><p>So every piece we list shows its purity, weight, the day's gold rate, the making charge and any stones, and the price updates when the published rate changes.</p></div></div>
+  <div class="tx"><div class="eyebrow">About us</div><h1 class="ab-h1" style="font-size:clamp(34px,4vw,52px);max-width:none;margin:0">Gold pricing you can understand</h1><p>Minimalistic Khazana Jewelers is a Karachi gold jewellery brand built on one idea: buyers should see how a price is made. Gold rates move every day, yet most price tags never say what share is gold and what share is making charge.</p><p>So every piece we list shows its purity, weight, the day's gold rate, the making charge and any stones, and the price updates when the published rate changes.</p></div></div>
  <section><div class="wrap prose">
   <h2>How we price</h2><p>Price = weight × purity-adjusted rate + making charge + stone value. We take the daily 24K rate per tola from gold.pk (Karachi Sarafa market). 22K is 24K × 22 ÷ 24, 21K is × 21 ÷ 24, and 18K is × 18 ÷ 24. One tola is 11.664 grams.</p>
   <h2>What we promise</h2><p>A hallmark or purity certificate with every piece. Clear availability: ready stock or made to order, with the waiting time. The price confirmed on WhatsApp before you pay, and held for 24 hours.</p>
@@ -919,6 +919,7 @@ const FAQ=[['How is a price worked out?','Price = weight × purity-adjusted gold
  ['Can I check a price on a past date?','Yes. The calculator and every product page let you pick any date from 5 Oct 2026 to today and use that day\'s published rate.','how'],
  ['Delivery','Insured delivery anywhere in Karachi, 1 to 3 days after your piece is ready. Express delivery is Rs 800. You can also collect in store.','delivery'],
  ['Returns and exchange','Ready-stock pieces can be exchanged within 7 days if unworn and with the certificate. Personalised and made-to-order pieces cannot be exchanged.','delivery'],
+ ['Cancelling a reservation','You can cancel any reservation free of charge before you pay: just tell us on WhatsApp. After payment, ready-stock orders can be cancelled before dispatch for a full refund. Made-to-order and personalised pieces can be cancelled only before crafting starts.','cancel'],
  ['Purity proof','Every piece comes with a hallmark or purity certificate. Stone type is confirmed at order.','how'],
  ['Privacy','This prototype keeps your bag, wishlist and reservations only in this browser. We use your name and number only to confirm your order.','privacy'],
  ['Terms','Prices are indicative and based on the dated rate shown. Stone values, weights and making charges are listed assumptions confirmed at order. This is a student prototype: no payments are taken.','terms']];
